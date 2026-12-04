@@ -31,4 +31,7 @@
     victoriametrics-cluster = { };
     victoriametrics-kubernetes = { };
   };
+  courses = {
+    observability-101 = { };
+  };
 }
