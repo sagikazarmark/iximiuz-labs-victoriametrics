@@ -2,6 +2,8 @@ This playground runs [Observable Cafe](https://github.com/sagikazarmark/observab
 
 The cafe and its `/metrics` endpoint are already running as a systemd service.
 
+TEST CONTENT
+
 ## System Components
 
 | Component | Port | Purpose |

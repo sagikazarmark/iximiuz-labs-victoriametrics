@@ -2,6 +2,8 @@
 
 _Simple & Reliable Monitoring for Everyone._
 
+TEST CONTENT
+
 ## Learning Materials for VictoriaMetrics and Observability
 
 VictoriaMetrics is a high-performance time series database and monitoring solution. This page collects iximiuz Labs learning materials for VictoriaMetrics and observability: ready-to-run playgrounds, Kubernetes environments, and guided tutorials for practicing metrics collection, storage, querying, and operations.
