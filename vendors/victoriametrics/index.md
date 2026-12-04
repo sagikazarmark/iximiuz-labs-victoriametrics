@@ -8,12 +8,26 @@ VictoriaMetrics is a high-performance time series database and monitoring soluti
 
 Use it as your entrypoint when you want to:
 
+- Learn about Observability
 - Run VictoriaMetrics without preparing your own lab environment
 - Query metrics with `vmui` and MetricsQL
 - See how cluster mode splits ingestion, querying, and storage across `vminsert`, `vmselect`, and `vmstorage`
 - Deploy VictoriaMetrics on Kubernetes with the VictoriaMetrics Operator
 
 No need to assemble the whole monitoring stack before learning the core ideas. Start a playground, try the commands, break things safely, and reset when you want a clean slate.
+
+## Observability 101
+
+A hands-on introduction to observability through metrics. Students learn the telemetry vocabulary, then build a metrics-first monitoring practice with Prometheus-compatible data, VictoriaMetrics, vmagent, MetricsQL/PromQL, Grafana, vmalert, and Alertmanager.
+
+::grid
+---
+items:
+- content: courses.observability-101
+---
+::
+
+Start with this course to learn the basics of Observability. Or skip to the sections below to jump straight to a playground or tutorial.
 
 ## Start in a Playground
 
@@ -41,9 +55,10 @@ items:
 
 ## Suggested Learning Path
 
-1. Open the [single-node playground](/playgrounds/victoriametrics-e2f9b613) to get familiar with VictoriaMetrics and `vmui`.
-2. Use the [Kubernetes playground](/playgrounds/victoriametrics-kubernetes-9eebc258) to inspect the Operator and its custom resources.
-3. Complete the tutorial above to deploy VictoriaMetrics on Kubernetes and verify that metrics are being collected.
-4. Open the [cluster playground](/playgrounds/victoriametrics-cluster-8eacb19d) to see how VictoriaMetrics scales ingestion, querying, and storage.
+1. Go through hands-on introduction to Observability via [Observability 101 course](/courses/observability-101) to learn the basics.
+1. Open the [single-node playground](/playgrounds/victoriametrics) to get familiar with VictoriaMetrics and `vmui`.
+1. Use the [Kubernetes playground](/playgrounds/victoriametrics-kubernetes) to inspect the Operator and its custom resources.
+1. Complete the tutorial above to deploy VictoriaMetrics on Kubernetes and verify that metrics are being collected.
+1. Open the [cluster playground](/playgrounds/victoriametrics-cluster) to see how VictoriaMetrics scales ingestion, querying, and storage.
 
 **Happy learning!**
