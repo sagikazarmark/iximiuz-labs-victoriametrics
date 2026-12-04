@@ -37,8 +37,13 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
+          set -o pipefail
           matrix=$(devenv shell just changed "$BASE_SHA" "$HEAD_SHA" | tail -n 1)
           echo "Changed content: $matrix"
+          if ! jq -e 'type == "array"' <<<"$matrix" > /dev/null; then
+            echo "::error::Change detection did not return a JSON array"
+            exit 1
+          fi
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
 
       # Previews need secrets: only PRs from branches of this repository get them.
@@ -162,7 +167,7 @@ jobs:
     name: Comment
     runs-on: ubuntu-latest
     needs: [detect, preview]
-    if: always() && github.event.action != 'closed' && needs.detect.outputs.preview == 'true' && needs.detect.outputs.matrix != '[]'
+    if: always() && github.event.action != 'closed' && needs.detect.result == 'success' && needs.detect.outputs.preview == 'true' && needs.detect.outputs.matrix != '[]'
 
     permissions:
       pull-requests: write
@@ -184,6 +189,13 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           MARKER: "<!-- iximiuz-labs-preview -->"
         run: |
+          shopt -s nullglob
+          results=(results/*.json)
+          if (( ${#results[@]} == 0 )); then
+            echo "No preview results to report"
+            exit 0
+          fi
+
           {
             echo "$MARKER"
             echo "### Preview"
@@ -199,7 +211,7 @@ jobs:
                 ) | \(
                   if (.url // "") != "" then "[\(.preview)](\(.url))" else "-" end
                 ) |"
-            ' results/*.json
+            ' "${results[@]}"
             echo
             echo "Commit ${HEAD_SHA:0:7} · [Workflow run]($RUN_URL)"
           } > body.md
