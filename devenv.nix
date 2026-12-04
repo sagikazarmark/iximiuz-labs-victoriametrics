@@ -14,6 +14,8 @@
     just
     watchexec
     gnused
+    jq
+    yq-go
 
     lychee
 

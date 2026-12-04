@@ -54,6 +54,32 @@ bake name channel="dev" *target:
     fi
     docker buildx bake -f "$bake" {{ target }}
 
+# Print the platform name of a built content output.
+[private]
+output-name out:
+    #!/usr/bin/env bash
+    set -euo pipefail
+
+    out="{{ out }}"
+
+    if [[ -f "$out/.content-name" ]]; then
+      content_name=$(<"$out/.content-name")
+    elif [[ -f "$out/content/manifest.yaml" ]]; then
+      content_name=$(yq -r .name "$out/content/manifest.yaml")
+    elif [[ -f "$out/dist/manifest.yaml" ]]; then
+      content_name=$(yq -r .name "$out/dist/manifest.yaml")
+    else
+      echo "Could not determine content name from $out" >&2
+      exit 1
+    fi
+
+    if [[ -z "$content_name" || "$content_name" == "null" ]]; then
+      echo "Content name is empty" >&2
+      exit 1
+    fi
+
+    printf '%s\n' "$content_name"
+
 # Push a built content output via labctl.
 [private]
 push-output kind out:
@@ -71,19 +97,7 @@ push-output kind out:
       exit 1
     fi
 
-    if [[ -f "$out/.content-name" ]]; then
-      content_name=$(<"$out/.content-name")
-    elif [[ -f "$dir/manifest.yaml" ]]; then
-      content_name=$(yq -r .name "$dir/manifest.yaml")
-    else
-      echo "Could not determine content name from $out" >&2
-      exit 1
-    fi
-
-    if [[ -z "$content_name" || "$content_name" == "null" ]]; then
-      echo "Content name is empty" >&2
-      exit 1
-    fi
+    content_name=$(just --justfile "{{ justfile() }}" output-name "$out")
 
     echo "Deploying $content_name from $dir"
     case "{{ kind }}" in
@@ -136,6 +150,221 @@ publish kind name channel="dev" *target:
     just --justfile "{{ justfile() }}" push-output {{ kind }} "$out"
 
     echo "==> Done"
+
+# Build content and its images without pushing anything.
+check kind name channel="dev":
+    #!/usr/bin/env bash
+    set -euo pipefail
+
+    echo "==> Build content..."
+    out=$(just --justfile "{{ justfile() }}" build {{ kind }} {{ name }} {{ channel }})
+
+    if [[ -f "$out/docker-bake.json" ]]; then
+      echo "==> Bake images..."
+      docker buildx bake -f "$out/docker-bake.json"
+    else
+      echo "==> No bake file produced, skipping image build"
+    fi
+
+# Print the content changed between two git revisions as a JSON array of {kind, name}.
+changed base head="HEAD":
+    #!/usr/bin/env bash
+    set -euo pipefail
+
+    cd "{{ justfile_directory() }}"
+
+    base="{{ base }}"
+    head="{{ head }}"
+
+    # Courses are built by their own pipeline (courses/justfile), so they are left out.
+    kinds=(playgrounds tutorials vendors challenges trainings)
+
+    # Changes to these files affect every entry.
+    # Disabled for now: changing them doesn't redeploy everything.
+    # shared='^(flake\.(nix|lock)|vars\.nix|justfile|nix/)'
+
+    # Entries (<kind dir>/<name>) that exist at the head revision.
+    entries() {
+      for dir in "${kinds[@]}"; do
+        git ls-tree --name-only "$head" "$dir/" | while read -r path; do
+          if git cat-file -e "$head:$path/manifest.nix" 2>/dev/null; then
+            echo "$path"
+          fi
+        done
+      done
+    }
+
+    all=$(entries)
+    files=$(git diff --name-only "$base...$head")
+
+    changed=$(
+      while read -r file; do
+        [[ "$file" == */*/* ]] || continue
+        rest="${file#*/}"
+        entry="${file%%/*}/${rest%%/*}"
+        if grep -qxF "$entry" <<<"$all"; then
+          echo "$entry"
+        fi
+      done <<<"$files"
+    )
+
+    # if grep -qE "$shared" <<<"$files"; then
+    #   changed="$all"
+    # fi
+
+    sort -u <<<"$changed" | jq -Rnc '
+      [inputs
+        | select(test("^[a-z]+s/[a-z0-9][a-z0-9-]*$"))
+        | split("/")
+        | {kind: (.[0] | rtrimstr("s")), name: .[1]}]
+    '
+
+# Print the preview name of a built dev output: the dev name with its .dev suffix replaced by .<id>.
+[private]
+preview-name out id:
+    #!/usr/bin/env bash
+    set -euo pipefail
+
+    id="{{ id }}"
+    if [[ ! "$id" =~ ^[a-z0-9][a-z0-9-]*$ ]]; then
+      echo "Invalid preview id: $id" >&2
+      exit 1
+    fi
+
+    dev_name=$(just --justfile "{{ justfile() }}" output-name "{{ out }}")
+    if [[ "$dev_name" != *.dev ]]; then
+      echo "Dev name '$dev_name' does not end in .dev" >&2
+      exit 1
+    fi
+
+    printf '%s.%s\n' "${dev_name%.dev}" "$id"
+
+# Print the page URL of a piece of content on the platform (empty if it doesn't exist).
+[private]
+page-url kind name:
+    #!/usr/bin/env bash
+    set -euo pipefail
+
+    kind="{{ kind }}"
+    kind="${kind%s}"
+
+    case "$kind" in
+      playground)
+        if labctl playground manifest "{{ name }}" >/dev/null 2>&1; then
+          echo "https://labs.iximiuz.com/playgrounds/{{ name }}"
+        fi
+        ;;
+      *)
+        labctl content list --kind "$kind" \
+          | NAME="{{ name }}" yq -r ".${kind}s[] | select(.name == strenv(NAME)) | .pageUrl"
+        ;;
+    esac
+
+# Create a piece of content on the platform unless it already exists.
+[private]
+ensure kind name dir:
+    #!/usr/bin/env bash
+    set -euo pipefail
+
+    kind="{{ kind }}"
+    kind="${kind%s}"
+
+    if [[ -n "$(just --justfile "{{ justfile() }}" page-url "$kind" "{{ name }}")" ]]; then
+      exit 0
+    fi
+
+    echo "Creating $kind {{ name }}"
+    case "$kind" in
+      playground)
+        manifest="{{ dir }}/manifest.yaml"
+        labctl playground create --quiet --base "$(yq -r .base "$manifest")" --file "$manifest" "{{ name }}"
+        ;;
+      *)
+        # create pulls sample files unless the target directory exists: hand it an empty one.
+        scratch=$(mktemp -d)
+        trap 'rm -rf "$scratch"' EXIT
+        labctl content create --no-open --quiet --dir "$scratch" "$kind" "{{ name }}"
+        ;;
+    esac
+
+# Publish the dev channel of an entry as a preview named <dev-name>.<id> (e.g. id=pr-12), optionally writing a JSON summary to `result`.
+preview kind name id result="":
+    #!/usr/bin/env bash
+    set -euo pipefail
+
+    kind="{{ kind }}"
+    kind="${kind%s}"
+    id="{{ id }}"
+
+    echo "==> Build content..."
+    out=$(just --justfile "{{ justfile() }}" build "$kind" {{ name }} dev)
+    preview_name=$(just --justfile "{{ justfile() }}" preview-name "$out" "$id")
+
+    # Store paths are read-only: stage a writable copy to rename.
+    stage=$(mktemp -d)
+    trap 'chmod -R u+w "$stage"; rm -rf "$stage"' EXIT
+    cp -RL "$out/." "$stage/"
+    chmod -R u+w "$stage"
+
+    export PREVIEW_NAME="$preview_name"
+    export PREVIEW_PREFIX="$(tr '[:lower:]' '[:upper:]' <<<"$id"): "
+
+    case "$kind" in
+      playground)
+        # Anyone with the link can open and start a preview, but it stays out of the catalog.
+        yq -i '
+          .name = strenv(PREVIEW_NAME)
+          | .title |= sub("^DEV: "; strenv(PREVIEW_PREFIX))
+          | .playground.accessControl = {"canList": ["owner"], "canRead": ["anyone"], "canStart": ["anyone"]}
+        ' "$stage/content/manifest.yaml"
+        ;;
+      *)
+        printf '%s' "$preview_name" > "$stage/.content-name"
+        yq -i --front-matter=process '.title |= sub("^DEV: "; strenv(PREVIEW_PREFIX))' "$stage/content/index.md"
+        ;;
+    esac
+
+    if [[ -f "$out/docker-bake.json" ]]; then
+      echo "==> Bake + push images..."
+      docker buildx bake --push -f "$out/docker-bake.json"
+    else
+      echo "==> No bake file produced, skipping image push"
+    fi
+
+    echo "==> Deploy..."
+    just --justfile "{{ justfile() }}" ensure "$kind" "$preview_name" "$stage/content"
+    just --justfile "{{ justfile() }}" push-output "$kind" "$stage"
+
+    url=$(just --justfile "{{ justfile() }}" page-url "$kind" "$preview_name")
+    echo "==> Preview: ${url:-$preview_name}"
+
+    if [[ -n "{{ result }}" ]]; then
+      jq -n \
+        --arg kind "$kind" --arg name "{{ name }}" --arg preview "$preview_name" --arg url "$url" \
+        '{kind: $kind, name: $name, preview: $preview, url: $url}' > "{{ result }}"
+    fi
+
+# Remove the preview of an entry published with `preview`.
+unpreview kind name id:
+    #!/usr/bin/env bash
+    set -euo pipefail
+
+    kind="{{ kind }}"
+    kind="${kind%s}"
+
+    out=$(just --justfile "{{ justfile() }}" build "$kind" {{ name }} dev)
+    preview_name=$(just --justfile "{{ justfile() }}" preview-name "$out" "{{ id }}")
+
+    if [[ -z "$(just --justfile "{{ justfile() }}" page-url "$kind" "$preview_name")" ]]; then
+      echo "No preview $kind $preview_name to remove"
+      exit 0
+    fi
+
+    echo "Removing $kind $preview_name"
+    case "$kind" in
+      playground) labctl playground remove --force "$preview_name" ;;
+      *) labctl content remove --force "$kind" "$preview_name" ;;
+    esac
 
 # Export one frame of an .excalidraw file to SVG (same output as the Excalidraw app).
 export-frame file frame out:
