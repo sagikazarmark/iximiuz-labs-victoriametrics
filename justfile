@@ -147,9 +147,22 @@ publish kind name channel="dev" *target:
     fi
 
     echo "==> Deploy..."
+    content_name=$(just --justfile "{{ justfile() }}" output-name "$out")
+    content_dir="$out/content"
+    [[ -d "$content_dir" ]] || content_dir="$out/dist"
+    just --justfile "{{ justfile() }}" ensure {{ kind }} "$content_name" "$content_dir"
     just --justfile "{{ justfile() }}" push-output {{ kind }} "$out"
 
     echo "==> Done"
+
+# Print the page URL of an entry on a channel (empty if it doesn't exist on the platform yet).
+url kind name channel="dev":
+    #!/usr/bin/env bash
+    set -euo pipefail
+
+    out=$(just --justfile "{{ justfile() }}" build {{ kind }} {{ name }} {{ channel }})
+    content_name=$(just --justfile "{{ justfile() }}" output-name "$out")
+    just --justfile "{{ justfile() }}" page-url {{ kind }} "$content_name"
 
 # Build content and its images without pushing anything.
 check kind name channel="dev":
@@ -167,7 +180,7 @@ check kind name channel="dev":
     fi
 
 # Print the content changed between two git revisions as a JSON array of {kind, name}.
-changed base head="HEAD":
+changed base="" head="HEAD":
     #!/usr/bin/env bash
     set -euo pipefail
 
@@ -195,22 +208,28 @@ changed base head="HEAD":
     }
 
     all=$(entries)
-    files=$(git diff --name-only "$base...$head")
 
-    changed=$(
-      while read -r file; do
-        [[ "$file" == */*/* ]] || continue
-        rest="${file#*/}"
-        entry="${file%%/*}/${rest%%/*}"
-        if grep -qxF "$entry" <<<"$all"; then
-          echo "$entry"
-        fi
-      done <<<"$files"
-    )
+    # An empty base means everything (e.g. the first push or a force push).
+    if [[ -z "$base" ]]; then
+      changed="$all"
+    else
+      files=$(git diff --name-only "$base...$head")
 
-    # if grep -qE "$shared" <<<"$files"; then
-    #   changed="$all"
-    # fi
+      changed=$(
+        while read -r file; do
+          [[ "$file" == */*/* ]] || continue
+          rest="${file#*/}"
+          entry="${file%%/*}/${rest%%/*}"
+          if grep -qxF "$entry" <<<"$all"; then
+            echo "$entry"
+          fi
+        done <<<"$files"
+      )
+
+      # if grep -qE "$shared" <<<"$files"; then
+      #   changed="$all"
+      # fi
+    fi
 
     sort -u <<<"$changed" | jq -Rnc '
       [inputs
