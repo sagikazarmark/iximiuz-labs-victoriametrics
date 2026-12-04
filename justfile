@@ -335,6 +335,19 @@ preview kind name id result="":
     just --justfile "{{ justfile() }}" ensure "$kind" "$preview_name" "$stage/content"
     just --justfile "{{ justfile() }}" push-output "$kind" "$stage"
 
+    # Playgrounds carry access control in their manifest (see above). Other content
+    # has none in its files: set it through the API, the way the web UI does.
+    # Anyone with the link can open the preview, but it stays out of listings.
+    if [[ "$kind" != playground ]]; then
+      echo "==> Open up access..."
+      case "$kind" in
+        vendor) access='{"canList": ["owner"], "canPreview": ["anyone"], "canRead": ["anyone"]}' ;;
+        *) access='{"canList": ["owner"], "canPreview": ["anyone"], "canRead": ["anyone"], "canStart": ["anyone"]}' ;;
+      esac
+      jq -nc --argjson access "$access" '{accessControl: $access}' \
+        | labctl api "/${kind}s/$preview_name" --method PATCH --input - --silent
+    fi
+
     url=$(just --justfile "{{ justfile() }}" page-url "$kind" "$preview_name")
     echo "==> Preview: ${url:-$preview_name}"
 
