@@ -1,0 +1,16 @@
+[Unit]
+Description=VictoriaMetrics vminsert
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/vminsert \
+  -httpListenAddr=:8480 \
+  -storageNode=storage-01:8400 \
+  -storageNode=storage-02:8400
+User=victoriametrics
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

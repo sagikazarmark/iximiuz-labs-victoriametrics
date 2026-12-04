@@ -1,0 +1,13 @@
+inputs:
+  nixpkgs:
+    url: github:cachix/devenv-nixpkgs/rolling
+  dagger:
+    url: github:dagger/nix
+    overlays:
+      - default
+  niximiuz:
+    url: github:sagikazarmark/niximiuz
+    overlays:
+      - default
+  treefmt-nix:
+    url: github:numtide/treefmt-nix

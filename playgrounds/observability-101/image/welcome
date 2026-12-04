@@ -1,0 +1,12 @@
+Welcome to the Observability 101 playground!
+
+Observable Cafe, plus the pieces that collect and store its metrics.
+
+Central cafe:     http://localhost:8080 (metrics at /metrics)
+Riverside cafe:   http://localhost:8090
+VictoriaMetrics:  http://localhost:8428 (vVERSION)
+vmagent:          http://localhost:8429 (vVERSION)
+
+Which of these are running depends on the lesson.
+
+Happy learning!

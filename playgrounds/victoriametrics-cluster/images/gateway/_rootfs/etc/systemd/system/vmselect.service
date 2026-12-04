@@ -1,0 +1,16 @@
+[Unit]
+Description=VictoriaMetrics vmselect
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/vmselect \
+  -httpListenAddr=:8481 \
+  -storageNode=storage-01:8401 \
+  -storageNode=storage-02:8401
+User=victoriametrics
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,22 @@
+[Unit]
+Description=Observable Cafe (%i)
+Documentation=https://github.com/sagikazarmark/observable-cafe
+After=network.target
+
+[Service]
+Type=simple
+User=observable-cafe
+Group=observable-cafe
+WorkingDirectory=/var/lib/observable-cafe
+Environment=IP=0.0.0.0
+EnvironmentFile=-/etc/default/observable-cafe
+EnvironmentFile=/etc/default/observable-cafe-%i
+ExecStart=/usr/local/lib/observable-cafe/observable-cafe
+# Nobody opens this cafe in a browser, so it opens itself: otherwise its clock
+# would stay at 08:00 and its thermometers would never move.
+ExecStartPost=/usr/share/observable-cafe/open.sh ${PORT}
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

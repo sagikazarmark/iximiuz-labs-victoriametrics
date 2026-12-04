@@ -1,0 +1,10 @@
+# Settings for the Observable Cafe service.
+#
+# Leave this file empty to serve the whole cafe. Lessons overwrite it to run
+# a smaller one, for example:
+#
+#   OBSERVABLE_CAFE_PRESET=samples
+#   OBSERVABLE_CAFE_ENABLE=sales
+#   OBSERVABLE_CAFE_DISABLE=automatic-observations
+#   OBSERVABLE_CAFE_COLLECT=temperatures
+#   OBSERVABLE_CAFE_NO_COLLECT=drink

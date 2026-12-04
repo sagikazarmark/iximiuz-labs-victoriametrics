@@ -1,0 +1,3 @@
+{
+  victoriametricsVersion = "v1.157.0";
+}

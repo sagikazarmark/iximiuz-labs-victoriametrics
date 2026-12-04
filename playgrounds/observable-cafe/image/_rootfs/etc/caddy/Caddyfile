@@ -1,0 +1,6 @@
+# Cafe admin on its own port: the root redirects to /admin, everything else
+# is proxied to the cafe as-is.
+:8081 {
+    redir / /admin 302
+    reverse_proxy localhost:8080
+}

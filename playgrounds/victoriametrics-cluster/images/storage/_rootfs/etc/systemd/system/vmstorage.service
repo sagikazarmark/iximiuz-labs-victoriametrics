@@ -1,0 +1,17 @@
+[Unit]
+Description=VictoriaMetrics vmstorage
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/vmstorage \
+  -httpListenAddr=:8482 \
+  -vminsertAddr=:8400 \
+  -vmselectAddr=:8401 \
+  -storageDataPath=/var/lib/vmstorage
+User=victoriametrics
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

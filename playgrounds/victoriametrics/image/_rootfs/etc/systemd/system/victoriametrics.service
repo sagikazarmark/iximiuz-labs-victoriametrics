@@ -1,0 +1,16 @@
+[Unit]
+Description=VictoriaMetrics time-series database
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/victoria-metrics \
+  -httpListenAddr=:8428 \
+  -storageDataPath=/var/lib/victoriametrics \
+  -selfScrapeInterval=10s
+User=victoriametrics
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

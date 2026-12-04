@@ -1,0 +1,27 @@
+<svg viewBox="0 0 1040 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">VictoriaMetrics cluster components</title>
+  <desc id="desc">A gateway node running vminsert, vmselect, and vmagent connected to two vmstorage nodes.</desc>
+  <rect width="1040" height="640" rx="28" fill="#f8fafc"/>
+  <rect x="72" y="86" width="292" height="468" rx="24" fill="#0f172a"/>
+  <text x="118" y="144" fill="#f8fafc" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="800">gateway</text>
+  <rect x="112" y="184" width="212" height="72" rx="14" fill="#ef4444"/>
+  <text x="153" y="231" fill="#fff" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700">vminsert</text>
+  <rect x="112" y="300" width="212" height="72" rx="14" fill="#f97316"/>
+  <text x="154" y="347" fill="#fff" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700">vmselect</text>
+  <rect x="112" y="416" width="212" height="72" rx="14" fill="#2563eb"/>
+  <text x="165" y="463" fill="#fff" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700">vmagent</text>
+  <rect x="676" y="126" width="270" height="158" rx="24" fill="#e2e8f0" stroke="#64748b" stroke-width="4"/>
+  <text x="726" y="194" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="31" font-weight="800">storage-01</text>
+  <text x="746" y="242" fill="#334155" font-family="Inter, Arial, sans-serif" font-size="27">vmstorage</text>
+  <rect x="676" y="356" width="270" height="158" rx="24" fill="#e2e8f0" stroke="#64748b" stroke-width="4"/>
+  <text x="726" y="424" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="31" font-weight="800">storage-02</text>
+  <text x="746" y="472" fill="#334155" font-family="Inter, Arial, sans-serif" font-size="27">vmstorage</text>
+  <path d="M326 220h310" stroke="#ef4444" stroke-width="12" stroke-linecap="round" marker-end="url(#arrow-red)"/>
+  <path d="M326 336h310" stroke="#f97316" stroke-width="12" stroke-linecap="round" marker-end="url(#arrow-orange)"/>
+  <path d="M326 452c126 0 173-210 310-210" stroke="#2563eb" stroke-width="12" stroke-linecap="round" fill="none" marker-end="url(#arrow-blue)"/>
+  <defs>
+    <marker id="arrow-red" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M2 2 10 6 2 10Z" fill="#ef4444"/></marker>
+    <marker id="arrow-orange" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M2 2 10 6 2 10Z" fill="#f97316"/></marker>
+    <marker id="arrow-blue" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M2 2 10 6 2 10Z" fill="#2563eb"/></marker>
+  </defs>
+</svg>

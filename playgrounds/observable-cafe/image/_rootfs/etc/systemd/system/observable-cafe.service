@@ -1,0 +1,19 @@
+[Unit]
+Description=Observable Cafe
+Documentation=https://github.com/sagikazarmark/observable-cafe
+After=network.target
+
+[Service]
+Type=simple
+User=observable-cafe
+Group=observable-cafe
+WorkingDirectory=/var/lib/observable-cafe
+Environment=IP=0.0.0.0
+Environment=PORT=8080
+EnvironmentFile=-/etc/default/observable-cafe
+ExecStart=/usr/local/lib/observable-cafe/observable-cafe
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,281 @@
+"""
+Enum representing the kind of content.
+"""
+enum ContentKind {
+  PLAYGROUND
+  TUTORIAL
+  CHALLENGE
+  TRAINING
+  COURSE
+  VENDOR
+}
+
+type Iximiuz {
+  let dockerSocket: Socket!
+  let registryUser: String!
+  let registryPassword: Secret!
+  let iximiuzSessionId: Secret!
+  let iximiuzAccessToken: Secret!
+
+  let source: Directory!
+
+  let nixVersion: String!
+
+  new(
+    workspace: Workspace!,
+    """
+    Docker socket on the host machine.
+    """
+    dockerSocket: Socket!,
+    """
+    Registry user for the Docker registry.
+    """
+    registryUser: String!,
+    """
+    Registry password for the Docker registry.
+    """
+    registryPassword: Secret!,
+    """
+    Iximiuz labs session ID (from `labctl auth login`).
+    """
+    iximiuzSessionId: Secret!,
+    """
+    Iximiuz labs access token (from `labctl auth login`).
+    """
+    iximiuzAccessToken: Secret!,
+    """
+    Nix version to use for the build.
+    """
+    nixVersion: String! = "2.34.7",
+  ) {
+    self.dockerSocket = dockerSocket
+    self.registryUser = registryUser
+    self.registryPassword = registryPassword
+    self.iximiuzSessionId = iximiuzSessionId
+    self.iximiuzAccessToken = iximiuzAccessToken
+
+    self.source = workspace.directory(
+      "",
+      exclude: ["dagger.*", "devenv.*"],
+      gitignore: true,
+    )
+
+    self.nixVersion = nixVersion
+
+    self
+  }
+
+  """
+  Select a playground by source entry name.
+  """
+  pub playground(name: String!): Content! {
+    self.content(kind: ContentKind.PLAYGROUND, name: name)
+  }
+
+  """
+  Select a tutorial by source entry name.
+  """
+  pub tutorial(name: String!): Content! {
+    self.content(kind: ContentKind.TUTORIAL, name: name)
+  }
+
+  """
+  Select a challenge by source entry name.
+  """
+  pub challenge(name: String!): Content! {
+    self.content(kind: ContentKind.CHALLENGE, name: name)
+  }
+
+  """
+  Select a training by source entry name.
+  """
+  pub training(name: String!): Content! {
+    self.content(kind: ContentKind.TRAINING, name: name)
+  }
+
+  """
+  Select a course by source entry name.
+  """
+  pub course(name: String!): Content! {
+    self.content(kind: ContentKind.COURSE, name: name)
+  }
+
+  """
+  Select vendor content by source entry name.
+  """
+  pub vendor(name: String!): Content! {
+    self.content(kind: ContentKind.VENDOR, name: name)
+  }
+
+  let content(kind: ContentKind!, name: String!): Content! {
+    Content(
+      container: self.buildContainer,
+      kind: kind,
+      name: name,
+      registryUser: self.registryUser,
+      registryPassword: self.registryPassword,
+      iximiuzSessionId: self.iximiuzSessionId,
+      iximiuzAccessToken: self.iximiuzAccessToken,
+    )
+  }
+
+  pub container: Container! {
+    let container = Dagger.container.from(address: "nixos/nix:" + self.nixVersion)
+    let seed = container.directory("/nix")
+
+    container = container
+      .withEnvVariable(
+        name: "NIX_CONFIG",
+        value: "experimental-features = nix-command flakes\nfilter-syscalls = false\nsandbox = false",
+      )
+      .withMountedCache(
+        "/nix",
+        Dagger.cacheVolume("nix-"+self.nixVersion),
+        source: seed,
+        sharing: CacheSharingMode.LOCKED,
+      )
+      .withExec(["nix", "flake", "prefetch", "nixpkgs"])
+      .withExec([
+        "nix", "profile", "add",
+        "nixpkgs#docker-client",
+        "nixpkgs#docker-buildx",
+        "nixpkgs#jq",
+        "nixpkgs#yq-go",
+        "nixpkgs#busybox",
+      ])
+  }
+
+  let buildContainer: Container! {
+    self
+      .container
+      .withUnixSocket(path: "/var/run/docker.sock", source: self.dockerSocket)
+      .withEnvVariable(name: "DOCKER_HOST", value: "unix:///var/run/docker.sock")
+      .withWorkdir("/work")
+      .withMountedDirectory(
+        path: ".",
+        source: self.source,
+      )
+  }
+}
+
+type Content {
+  let container: Container!
+  let kind: ContentKind!
+  let name: String!
+
+  let registryUser: String!
+  let registryPassword: Secret!
+  let iximiuzSessionId: Secret!
+  let iximiuzAccessToken: Secret!
+
+  let render(channel: String! = "dev"): Container! {
+    let container = self
+      .container
+      .withExec([
+        "nix", "build",
+        "--no-write-lock-file",
+        "--print-out-paths",
+        "--out-link", "/tmp/nix-result",
+        # "--no-link",
+        ".#" + toString(self.kind).toLower.trim("\"") + "-" + self.name + "-" + channel,
+      ])
+      .withExec(["cp", "-RH", "/tmp/nix-result", "result"])
+
+      # TODO: move this to a script inside the container?
+      if (!container.exists(path: "result/.content-name")) {
+        container = container.withNewFile(
+          path: "result/.content-name",
+          contents: container.withExec(["yq", "-r", ".name", "result/content/manifest.yaml"]).stdout.trimSpace,
+        )
+      }
+
+    container
+  }
+
+  let bake(channel: String! = "dev", push: Boolean! = false): Container! {
+    let container = self.render(channel)
+
+    if (!container.exists("result/docker-bake.json")) {
+      container
+    } else {
+      let dockerAuthConfig = setSecret(
+        name: "DOCKER_AUTH_CONFIG",
+        plaintext: "{\"auths\": {\"ghcr.io\": {\"username\": \"" + self.registryUser + "\", \"password\": \"" + self.registryPassword.plaintext.trimSpace + "\"}}}",
+      )
+
+      let args = ["docker", "buildx", "bake", "--allow=fs.read=/nix/store", "-f", "result/docker-bake.json"]
+
+      if (push) {
+        args += ["--push"]
+      }
+
+      container
+        .withMountedSecret("/root/.docker/config.json", dockerAuthConfig)
+        .withExec(args)
+    }
+  }
+
+  """
+  Build container images for this content without pushing them.
+  """
+  pub buildImage(channel: String! = "dev"): String! {
+    self.bake(channel, false).combinedOutput
+  }
+
+  """
+  Build and push container images for this content.
+  """
+  pub pushImage(channel: String! = "dev"): String! {
+    self.bake(channel, true).combinedOutput
+  }
+
+  """
+  Build this content and return the rendered content directory.
+  """
+  pub buildContent(channel: String! = "dev"): Directory! {
+    self.render(channel).directory("result")
+  }
+
+  """
+  Build this content and push the rendered content to iximiuz Labs.
+  """
+  pub pushContent(channel: String! = "dev"): String! {
+    self.labctlPush(self.render(channel).directory("result"))
+  }
+
+  """
+  Build content, push its container images, and push the content to iximiuz Labs.
+  """
+  pub push(channel: String! = "dev"): String! {
+    self.labctlPush(self.bake(channel, true).directory("result"))
+  }
+
+  let labctlPush(result: Directory!): String! {
+    let labctl = Dagger.labctl(sessionId: self.iximiuzSessionId, accessToken: self.iximiuzAccessToken)
+    let content = result.directory("content")
+
+    let name = result.file(path: ".content-name").contents.trimSpace
+
+    if (self.kind == ContentKind.PLAYGROUND) {
+      labctl.playground(name).push(dir: content).combinedOutput
+    } else {
+      let kind = case (self.kind) {
+        ContentKind.TUTORIAL => LabctlContentKind.TUTORIAL
+        ContentKind.CHALLENGE => LabctlContentKind.CHALLENGE
+        ContentKind.COURSE => LabctlContentKind.COURSE
+        ContentKind.TRAINING => LabctlContentKind.TRAINING
+        ContentKind.VENDOR => LabctlContentKind.VENDOR
+        else => raise "unsupported kind: " + toString(self.kind).toLower.trim("\"")
+      }
+
+      labctl.content(kind, name).push(dir: content).combinedOutput
+    }
+  }
+
+  """
+  Publish this content to the live channel.
+  """
+  pub release: String! {
+    self.push("live")
+  }
+}

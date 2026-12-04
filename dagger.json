@@ -1,0 +1,18 @@
+{
+  "name": "iximiuz",
+  "engineVersion": "v0.20.8",
+  "sdk": {
+    "source": "dang"
+  },
+  "include": [
+    "!.direnv",
+    "!.devenv"
+  ],
+  "dependencies": [
+    {
+      "name": "labctl",
+      "source": "github.com/sagikazarmark/daggerverse/labctl@labctl/v0.0.5",
+      "pin": "2d7fd409ba24712b0385956f1ba2006b09ff34db"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+Welcome to VictoriaMetrics! 🎉
+
+A fast, cost-effective, and scalable time-series database.
+
+🏷️ Version:        VERSION
+🌐 VM endpoint:    http://localhost:8428
+💾 Data directory: /var/lib/victoriametrics
+
+More about VictoriaMetrics: https://victoriametrics.com
+
+Happy learning! 🚀

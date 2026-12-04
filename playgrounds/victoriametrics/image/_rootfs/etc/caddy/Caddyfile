@@ -1,0 +1,8 @@
+:18428 {
+    redir / /vmui/
+
+    reverse_proxy localhost:8428 {
+        header_down -X-Frame-Options
+        header_down -Content-Security-Policy
+    }
+}

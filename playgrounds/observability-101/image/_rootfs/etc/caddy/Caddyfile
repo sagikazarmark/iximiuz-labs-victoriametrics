@@ -1,0 +1,22 @@
+# Cafe admin on its own port: the root redirects to /admin, everything else
+# is proxied to the cafe as-is.
+:8081 {
+    redir / /admin 302
+    reverse_proxy localhost:8080
+}
+
+# VictoriaMetrics' own pages (index, vmui, targets), embeddable in a playground tab.
+:18428 {
+    reverse_proxy localhost:8428 {
+        header_down -X-Frame-Options
+        header_down -Content-Security-Policy
+    }
+}
+
+# vmagent's own pages (targets, flags, metrics), embeddable in a playground tab.
+:18429 {
+    reverse_proxy localhost:8429 {
+        header_down -X-Frame-Options
+        header_down -Content-Security-Policy
+    }
+}

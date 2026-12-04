@@ -1,0 +1,2 @@
+# VictoriaMetrics scrapes nothing until a job is added here.
+scrape_configs: []

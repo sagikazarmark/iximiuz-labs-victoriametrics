@@ -1,0 +1,17 @@
+[Unit]
+Description=VictoriaMetrics vmagent
+After=network.target vminsert.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/vmagent \
+  -httpListenAddr=:8429 \
+  -promscrape.config=/etc/vmagent/scrape.yaml \
+  -remoteWrite.url=http://localhost:8480/insert/0/prometheus/api/v1/write \
+  -remoteWrite.tmpDataPath=/var/lib/vmagent
+User=victoriametrics
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

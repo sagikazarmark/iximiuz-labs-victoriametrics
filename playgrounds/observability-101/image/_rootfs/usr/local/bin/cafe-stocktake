@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Counts the beans on the shelf and reports the count to vmagent, then exits.
+# With --heartbeat, it also reports when it ran, as a Unix time in seconds.
+set -euo pipefail
+
+shelf="${CAFE_SHELF:-/etc/cafe/shelf}"
+vmagent="${VMAGENT_URL:-http://localhost:8429}"
+
+heartbeat=false
+case "${1:-}" in
+  "") ;;
+  --heartbeat) heartbeat=true ;;
+  *) echo "usage: cafe-stocktake [--heartbeat]" >&2; exit 2 ;;
+esac
+
+lines=$(awk 'NF == 2 { printf "cafe_stocktake_beans_grams{roast=\"%s\"} %s\n", $1, $2 }' "$shelf")
+
+if $heartbeat; then
+  lines+=$'\n'"cafe_stocktake_last_success_timestamp_seconds $(date +%s)"
+fi
+
+echo "Counted the shelf:"
+echo "$lines"
+echo
+echo "Sending to $vmagent/api/v1/import/prometheus"
+curl -fsS --data-binary "$lines" "$vmagent/api/v1/import/prometheus"
+echo "Done."

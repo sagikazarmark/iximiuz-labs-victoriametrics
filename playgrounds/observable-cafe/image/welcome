@@ -1,0 +1,13 @@
+Welcome to Observable Cafe!
+
+An interactive example for exploring metric samples, labels, counters, and gauges.
+
+Version:  VERSION
+Web UI:   http://localhost:8080
+Admin:    http://localhost:8081
+Metrics:  http://localhost:8080/metrics
+Service:  systemctl status observable-cafe
+
+More about Observable Cafe: https://github.com/sagikazarmark/observable-cafe
+
+Happy learning!
