@@ -1,10 +1,4 @@
----
-kind: unit
-
-title: Choosing a Path
-
-name: choosing-a-path
----
+# Choosing a Path
 
 Three hops, three sets of trade-offs. Side by side:
 

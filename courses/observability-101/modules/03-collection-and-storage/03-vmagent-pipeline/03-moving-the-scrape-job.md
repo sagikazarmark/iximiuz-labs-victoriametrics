@@ -1,10 +1,4 @@
----
-kind: unit
-
-title: Moving the Scrape Job
-
-name: moving-the-scrape-job
----
+# Moving the Scrape Job
 
 vmagent is already running in this playground. It just has nothing to do yet:
 

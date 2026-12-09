@@ -7,15 +7,8 @@
   base = "flexbox";
   title = "Observability 101";
   description = "Observable Cafe with a metrics pipeline: a second cafe, VictoriaMetrics, and vmagent, for the Observability 101 course.";
-  channels = {
-    live = {
-      name = "observability-101";
-      public = true;
-    };
-    dev = {
-      name = "observability-101-e2f9b613.dev";
-    };
-  };
+  name = "observability-101";
+  public = true;
   cover = lib.hashedCover ./cover.svg;
   categories = [ "observability" ];
   playground = {

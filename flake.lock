@@ -72,6 +72,27 @@
         "type": "github"
       }
     },
+    "labx": {
+      "inputs": {
+        "nixpkgs": [
+          "niximiuz",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796853324,
+        "narHash": "sha256-vxSIAgr7AhiKUQbXoqiu7ZdArSZmC6rDlA6DTPC+jkk=",
+        "owner": "sagikazarmark",
+        "repo": "labx",
+        "rev": "915904d81986ccaa7f03782ac8455687255adf0e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "sagikazarmark",
+        "repo": "labx",
+        "type": "github"
+      }
+    },
     "nix-github-actions": {
       "inputs": {
         "nixpkgs": [
@@ -122,22 +143,22 @@
     },
     "niximiuz": {
       "inputs": {
+        "labx": "labx",
         "nixpkgs": [
           "nixpkgs"
         ],
         "treefmt-nix": "treefmt-nix_2"
       },
       "locked": {
-        "lastModified": 1796822986,
-        "narHash": "sha256-TlNaPaqFGt0wKPJdejDdHU2B+T+lXy+CLRhlWup1Kpc=",
+        "lastModified": 1796854118,
+        "narHash": "sha256-oIqvRPSntkTA3t/5xpVA/ozyRq3a7+giw7zdIWw/rMY=",
         "owner": "sagikazarmark",
         "repo": "niximiuz",
-        "rev": "f7af583cb2c3da17048cbd5d14990ae2b35365a4",
+        "rev": "7a27df4cd289c087cc4c2cbf1f654a33ebe25b67",
         "type": "github"
       },
       "original": {
         "owner": "sagikazarmark",
-        "ref": "feat/course-loader",
         "repo": "niximiuz",
         "type": "github"
       }
@@ -210,11 +231,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1775636079,
-        "narHash": "sha256-pc20NRoMdiar8oPQceQT47UUZMBTiMdUuWrYu2obUP0=",
+        "lastModified": 1796678579,
+        "narHash": "sha256-2Q/NnIZQfZPvRPTXRUA0+3CCPJ8MvgqtYmSM3Q+wz0s=",
         "owner": "numtide",
         "repo": "treefmt-nix",
-        "rev": "790751ff7fd3801feeaf96d7dc416a8d581265ba",
+        "rev": "a6b1779a5e91ce6f4533c1dba3317c5f2d71510a",
         "type": "github"
       },
       "original": {

@@ -1,5 +1,5 @@
 ::remark-box
-💡 For use cases that don't require clustering, check out the [single-node playground](https://labs.iximiuz.com/playgrounds/victoriametrics-e2f9b613).
+💡 For use cases that don't require clustering, check out the [single-node playground](https://labs.iximiuz.com/playgrounds/{% nameOf "playground" "victoriametrics" %}).
 ::
 
 ## 🔧 System Components
@@ -13,7 +13,7 @@
 
 ::image-box
 ---
-:src: __static__/vmcluster.svg?v={{ now | unixEpoch }}
+:src: __static__/vmcluster.svg
 :alt: VictoriaMetrics cluster components
 ---
 
@@ -85,6 +85,6 @@ curl -s http://gateway:8429/targets
 
 ### 🧪 Playgrounds
 
-- [VictoriaMetrics](https://labs.iximiuz.com/playgrounds/victoriametrics-e2f9b613)
+- [VictoriaMetrics](https://labs.iximiuz.com/playgrounds/{% nameOf "playground" "victoriametrics" %})
 
 **Happy learning! 🚀**

@@ -1,10 +1,4 @@
----
-kind: unit
-
-title: Monitoring vs Observability
-
-name: monitoring-vs-observability
----
+# Monitoring vs Observability
 
 Suppose the checkout service had recorded its error rate. A graph could have shown the spike,
 and an alert could have notified you because someone had decided in advance to watch that condition.

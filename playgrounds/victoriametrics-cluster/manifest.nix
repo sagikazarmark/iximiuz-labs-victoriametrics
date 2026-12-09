@@ -7,15 +7,8 @@
   base = "flexbox";
   title = "VictoriaMetrics Cluster";
   description = "A multi-node VictoriaMetrics cluster with vminsert, vmselect, and vmstorage components.";
-  channels = {
-    live = {
-      name = "victoriametrics-cluster";
-      public = true;
-    };
-    dev = {
-      name = "victoriametrics-cluster-8eacb19d.dev";
-    };
-  };
+  name = "victoriametrics-cluster";
+  public = true;
   cover = lib.hashedCover ./cover.png;
   categories = [
     "cloud"

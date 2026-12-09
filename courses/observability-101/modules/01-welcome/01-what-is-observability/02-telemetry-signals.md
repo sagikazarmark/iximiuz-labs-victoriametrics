@@ -1,10 +1,4 @@
----
-kind: unit
-
-title: Telemetry Signals
-
-name: telemetry-signals
----
+# Telemetry Signals
 
 In the opening incident, a customer report gave you only the symptom: some users were receiving 500 errors.
 Diagnosing the failure requires asking a range of questions.

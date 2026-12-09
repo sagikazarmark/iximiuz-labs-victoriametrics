@@ -1,10 +1,4 @@
----
-kind: unit
-
-title: Summary
-
-name: summary
----
+# Summary
 
 In this lesson, you learned how labels add detail to metrics without turning them back into a pile of events.
 

@@ -1,10 +1,4 @@
----
-kind: unit
-
-title: Your First Metric
-
-name: your-first-metric
----
+# Your First Metric
 
 It's time to start collecting data!
 
@@ -76,7 +70,7 @@ That's the human way to write it down. A monitoring system records the very same
 
 ::image-box
 ---
-:src: __static__/sample.svg?v={{ now | unixEpoch }}
+:src: __static__/sample.svg
 :alt: 'A sample'
 ---
 ::

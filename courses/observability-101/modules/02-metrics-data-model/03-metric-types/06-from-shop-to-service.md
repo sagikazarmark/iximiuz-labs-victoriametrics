@@ -1,10 +1,4 @@
----
-kind: unit
-
-title: From Shop to Service
-
-name: from-shop-to-service
----
+# From Shop to Service
 
 An order ticket and an HTTP access-log row both describe one completed event.
 The steps are the same as in the shop:

@@ -1,10 +1,4 @@
----
-kind: unit
-
-title: Overview
-
-name: overview
----
+# Overview
 
 You fetched the cafe's endpoint by hand, twice, and read the numbers off it.
 A machine can do that on a schedule, for every endpoint it knows about, without being asked.

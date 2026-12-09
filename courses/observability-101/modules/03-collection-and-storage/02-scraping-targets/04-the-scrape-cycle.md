@@ -1,10 +1,4 @@
----
-kind: unit
-
-title: The Scrape Cycle
-
-name: the-scrape-cycle
----
+# The Scrape Cycle
 
 The cafe and the collector run on two different clocks.
 
@@ -90,7 +84,7 @@ and the steps would be the sales between scrapes.
 
 ::image-box
 ---
-:src: __static__/scrape-cycle.svg?v={{ now | unixEpoch }}
+:src: __static__/scrape-cycle.svg
 :alt: 'Ten sales land between two scrapes; the samples read 1, 1, 1, 1, 1, then 11'
 ---
 

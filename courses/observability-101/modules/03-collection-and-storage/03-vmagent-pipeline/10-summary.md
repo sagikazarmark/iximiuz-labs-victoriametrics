@@ -1,10 +1,4 @@
----
-kind: unit
-
-title: Summary
-
-name: summary
----
+# Summary
 
 In this lesson, you split collection out of the database, moved a scrape job between collectors without breaking a series, and watched the collector survive losing its storage.
 

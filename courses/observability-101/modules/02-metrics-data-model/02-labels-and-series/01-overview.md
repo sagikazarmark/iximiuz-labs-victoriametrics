@@ -1,10 +1,4 @@
----
-kind: unit
-
-title: Overview
-
-name: overview
----
+# Overview
 
 Your notebook can tell you how many coffees you sold, but it can't tell you the exact drinks.
 

@@ -1,9 +1,3 @@
----
-kind: unit
+# Coming Soon
 
-title: Coming Soon
-
-name: coming-soon
----
-
-{{ template "comingSoon" . }}
+{% include "coming-soon" %}

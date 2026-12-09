@@ -1,10 +1,4 @@
----
-kind: unit
-
-title: Production Is Invisible
-
-name: production-is-invisible
----
+# Production Is Invisible
 
 It's Friday, 16:45. A deploy went out an hour ago.
 Checkout is now returning 500 errors to a number of users, and you have no idea about what's going on.

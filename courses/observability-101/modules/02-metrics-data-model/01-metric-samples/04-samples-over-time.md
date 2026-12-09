@@ -1,10 +1,4 @@
----
-kind: unit
-
-title: Samples Over Time
-
-name: samples-over-time
----
+# Samples Over Time
 
 To spot a trend, you need to see how a metric **changes** over time, and for that you need more than one sample.
 How many samples you have matters less than **how often** you collect them.

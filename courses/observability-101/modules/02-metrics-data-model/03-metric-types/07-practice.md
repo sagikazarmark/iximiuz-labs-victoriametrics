@@ -1,10 +1,4 @@
----
-kind: unit
-
-title: 'Practice: Interpreting Metrics'
-
-name: practice
----
+# Practice: Interpreting Metrics
 
 Apply the same reasoning to an order-processing service. Try each exercise before opening its answer.
 

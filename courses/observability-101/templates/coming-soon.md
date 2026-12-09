@@ -1,4 +1,3 @@
-{{- define "comingSoon" -}}
 ::remark-box
 ---
 kind: warning
@@ -9,10 +8,9 @@ kind: warning
 
 ::image-box
 ---
-:src: __static__/lessons-not-found.svg?v={{ now | unixEpoch }}
+:src: __static__/lessons-not-found.svg
 :alt: 'Proof that the alerting module works before it's written'
 ---
 
 Proof that the alerting module works before it's written
 ::
-{{- end -}}

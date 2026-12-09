@@ -16,13 +16,13 @@ The VictoriaMetrics Operator publishes ready-to-use Kubernetes manifests on its 
 Set the version to install:
 
 ```bash
-VM_OPERATOR_VERSION={{ .Extra.bake.VM_OPERATOR_VERSION }}
+VM_OPERATOR_VERSION=@data.bake.vmOperatorVersion@
 ```
 
 Apply the manifest to install the operator, its CRDs, and the required RBAC resources:
 
 ```bash
-{{ readFileBlock "solution/solve.sh" "installOperator" }}
+{% readFileBlock "solution/solve.sh" "installOperator" %}
 ```
 
 This creates the `vm` namespace and deploys the operator in it.
@@ -30,7 +30,7 @@ This creates the `vm` namespace and deploys the operator in it.
 Wait for the operator to become ready:
 
 ```bash
-{{ readFileBlock "solution/solve.sh" "waitOperator" }}
+{% readFileBlock "solution/solve.sh" "waitOperator" %}
 ```
 
 ::simple-task
@@ -55,7 +55,7 @@ Check out the [documentation](https://docs.victoriametrics.com/helm/victoriametr
 Now that the operator is running, take a look at the Custom Resource Definitions (CRDs) it installed:
 
 ```bash
-{{ readFileBlock "solution/solve.sh" "listCrds" }}
+{% readFileBlock "solution/solve.sh" "listCrds" %}
 ```
 
 Each CRD represents a different VictoriaMetrics component or configuration that the operator knows how to manage.
@@ -75,13 +75,13 @@ When you create a VMSingle resource, the operator provisions:
 Create a VMSingle resource:
 
 ```bash
-{{ readFileBlock "solution/solve.sh" "createVmsingle" }}
+{% readFileBlock "solution/solve.sh" "createVmsingle" %}
 ```
 
 Wait for the instance to become ready:
 
 ```bash
-{{ readFileBlock "solution/solve.sh" "waitVmsingle" }}
+{% readFileBlock "solution/solve.sh" "waitVmsingle" %}
 ```
 
 ::simple-task
@@ -99,7 +99,7 @@ VictoriaMetrics is up and running.
 The operator also created a Service for the instance:
 
 ```bash
-{{ readFileBlock "solution/solve.sh" "getVmsingleSvc" }}
+{% readFileBlock "solution/solve.sh" "getVmsingleSvc" %}
 ```
 
 This is the endpoint that other components will use to push metrics to VictoriaMetrics.
@@ -107,7 +107,7 @@ This is the endpoint that other components will use to push metrics to VictoriaM
 To make the VictoriaMetrics API accessible outside the cluster, create an Ingress resource:
 
 ```bash
-{{ readFileBlock "solution/solve.sh" "createIngress" }}
+{% readFileBlock "solution/solve.sh" "createIngress" %}
 ```
 
 ::simple-task
@@ -125,7 +125,7 @@ Ingress is in place.
 Verify you can access VictoriaMetrics from the terminal:
 
 ```bash
-{{ readFileBlock "solution/solve.sh" "verifyIngress" }}
+{% readFileBlock "solution/solve.sh" "verifyIngress" %}
 ```
 
 ::remark-box
@@ -144,7 +144,7 @@ preconfigured with the scrape targets and remote write destination you specify.
 Create a VMAgent resource:
 
 ```bash
-{{ readFileBlock "solution/solve.sh" "createVmagent" }}
+{% readFileBlock "solution/solve.sh" "createVmagent" %}
 ```
 
 ::details-box
@@ -164,7 +164,7 @@ With `selectAllByDefault: true`, vmagent picks up any scrape CRDs you create wit
 Wait for vmagent to become ready:
 
 ```bash
-{{ readFileBlock "solution/solve.sh" "waitVmagent" }}
+{% readFileBlock "solution/solve.sh" "waitVmagent" %}
 ```
 
 ::simple-task
@@ -202,7 +202,7 @@ Since you want to monitor the Kubernetes cluster itself, VMNodeScrape is the rig
 Create two VMNodeScrape resources to collect **kubelet** and **cadvisor** metrics from every node:
 
 ```bash
-{{ readFileBlock "solution/solve.sh" "createNodeScrape" }}
+{% readFileBlock "solution/solve.sh" "createNodeScrape" %}
 ```
 
 ::details-box
@@ -239,7 +239,7 @@ vmagent automatically picks up these CRDs (thanks to `selectAllByDefault: true`)
 If you want to take a look at the generated scrape config, you can do so by running the following:
 
 ```bash
-{{ readFileBlock "solution/solve.sh" "viewScrapeConfig" }}
+{% readFileBlock "solution/solve.sh" "viewScrapeConfig" %}
 ```
 ::
 
@@ -248,7 +248,7 @@ If you want to take a look at the generated scrape config, you can do so by runn
 Give vmagent a few seconds to scrape and push data, then query:
 
 ```bash
-{{ readFileBlock "solution/solve.sh" "queryUp" }}
+{% readFileBlock "solution/solve.sh" "queryUp" %}
 ```
 
 You should see targets with `"__name__":"up"` and a value of `1` for each healthy scrape target.
@@ -258,13 +258,13 @@ Try some Kubernetes-specific queries:
 **Number of running Nodes:**
 
 ```bash
-{{ readFileBlock "solution/solve.sh" "queryNodes" }}
+{% readFileBlock "solution/solve.sh" "queryNodes" %}
 ```
 
 **Container memory usage:**
 
 ```bash
-{{ readFileBlock "solution/solve.sh" "queryMemory" }}
+{% readFileBlock "solution/solve.sh" "queryMemory" %}
 ```
 
 ## Summary

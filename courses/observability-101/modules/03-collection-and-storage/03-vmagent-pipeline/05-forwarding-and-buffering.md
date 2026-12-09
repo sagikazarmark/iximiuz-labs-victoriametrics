@@ -1,10 +1,4 @@
----
-kind: unit
-
-title: Forwarding and Buffering
-
-name: forwarding-and-buffering
----
+# Forwarding and Buffering
 
 The last stage is the one that crosses a network to a different process. It's also the one that fails most often, so it's the one with the most machinery behind it.
 
@@ -74,7 +68,7 @@ The queued blocks wait for another attempt.
 
 ::image-box
 ---
-:src: __static__/queue-during-outage.svg?v={{ now | unixEpoch }}
+:src: __static__/queue-during-outage.svg
 :alt: 'While VictoriaMetrics is stopped, scrapes continue every ten seconds, the queue grows from 466 to 4,074 bytes, and remote write fails with connection refused, retrying after 8.7 and then 17.3 seconds; after the restart one send succeeds and the queue drains to 0'
 ---
 
@@ -131,7 +125,7 @@ With a separate collector and room in its queue, this outage delayed delivery wi
 
 ::image-box
 ---
-:src: __static__/outage-cost.svg?v={{ now | unixEpoch }}
+:src: __static__/outage-cost.svg
 :alt: 'The up series for the Central cafe across a fifty-second database outage: when VictoriaMetrics scrapes for itself, the samples in the outage are never taken; with vmagent in front, every sample is there, delivered after the restart'
 ---
 

@@ -1,10 +1,4 @@
----
-kind: unit
-
-title: Counters
-
-name: counters
----
+# Counters
 
 A **counter** represents a cumulative value. It can count events, such as sales, or accumulate an amount,
 such as the revenue from today's sales or the grams of coffee beans ground.
@@ -70,7 +64,7 @@ Everywhere else, the increase is the difference between two samples, as usual.
 
 ::image-box
 ---
-:src: __static__/counter-reset.svg?v={{ now | unixEpoch }}
+:src: __static__/counter-reset.svg
 :alt: 'Recorded latte counts of 52, 55, and 58 on Monday, an unobserved interval before closing, a reset to zero at Tuesday opening, then samples of 2 and 6. The recoverable increases are 3, 3, 2, and 4; any additional sales before the reset are unknown. The reset is an event, not a recorded sample.'
 ---
 

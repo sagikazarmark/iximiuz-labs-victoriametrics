@@ -1,10 +1,4 @@
----
-kind: unit
-
-title: Orders Are Not Samples
-
-name: orders-are-not-samples
----
+# Orders Are Not Samples
 
 Your cash register records every order with all of its details:
 

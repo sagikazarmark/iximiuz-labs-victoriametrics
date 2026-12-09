@@ -1,10 +1,4 @@
----
-kind: unit
-
-title: Metrics Endpoint
-
-name: metrics-endpoint
----
+# Metrics Endpoint
 
 A format is only useful if the collector can get at it.
 The producer makes it available at a stable address: an HTTP path that returns the current measurements as text.
@@ -12,7 +6,7 @@ That path is the **metrics endpoint**, and by convention it is called `/metrics`
 
 ::image-box
 ---
-:src: __static__/metrics-endpoint-a.svg?v={{ now | unixEpoch }}
+:src: __static__/metrics-endpoint-a.svg
 :alt: 'The cafe with a register, two thermometers, and a /metrics endpoint, its instrumentation below holding the current values, and a collector sending GET /metrics and receiving the values as text'
 ---
 

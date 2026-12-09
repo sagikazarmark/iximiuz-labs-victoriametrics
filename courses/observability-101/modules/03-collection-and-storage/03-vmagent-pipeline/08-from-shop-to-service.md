@@ -1,10 +1,4 @@
----
-kind: unit
-
-title: From Shop to Service
-
-name: from-shop-to-service
----
+# From Shop to Service
 
 The lab runs one vmagent next to two cafes and a database on the same machine. Production stretches that picture without changing it.
 

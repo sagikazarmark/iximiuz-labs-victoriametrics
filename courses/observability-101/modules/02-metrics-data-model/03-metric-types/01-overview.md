@@ -1,10 +1,4 @@
----
-kind: unit
-
-title: Overview
-
-name: overview
----
+# Overview
 
 Names and labels identify a time series, but they don't explain how its values should be interpreted:
 do they add up over time, or do they describe a state at the moment of observation?

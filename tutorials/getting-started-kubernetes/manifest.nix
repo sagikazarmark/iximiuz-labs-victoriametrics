@@ -7,15 +7,8 @@
     configure metrics scraping with CRDs, and query cluster metrics.
   '';
 
-  channels = {
-    live = {
-      name = "victoriametrics-getting-started-kubernetes";
-      public = true;
-    };
-    dev = {
-      name = "victoriametrics-getting-started-kubernetes-0e9c0993.dev";
-    };
-  };
+  name = "victoriametrics-getting-started-kubernetes";
+  public = true;
 
   categories = [
     "cloud"

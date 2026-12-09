@@ -1,10 +1,4 @@
----
-kind: unit
-
-title: The Complete Path
-
-name: the-complete-path
----
+# The Complete Path
 
 One last experiment, with one sample, through every component you've opened in this module.
 

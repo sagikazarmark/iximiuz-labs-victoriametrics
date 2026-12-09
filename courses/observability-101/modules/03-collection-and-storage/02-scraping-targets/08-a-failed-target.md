@@ -1,10 +1,4 @@
----
-kind: unit
-
-title: A Failed Target
-
-name: a-failed-target
----
+# A Failed Target
 
 Time to break something: the Riverside cafe.
 It has no tab of its own (the :tab{text='Cafe' id='http-port-cafe'} tab is the Central cafe); it runs as a separate service, `observable-cafe@riverside`, on the same machine.
@@ -157,7 +151,7 @@ It's a special value with no text spelling of its own, which is why export print
 
 ::image-box
 ---
-:src: __static__/failed-target.svg?v={{ now | unixEpoch }}
+:src: __static__/failed-target.svg
 :alt: 'The Riverside cafe stops between two scrapes: the next two scrapes fail with connection refused and up records 0, the temperature series gets a null staleness marker and then nothing; after the restart up returns to 1'
 ---
 

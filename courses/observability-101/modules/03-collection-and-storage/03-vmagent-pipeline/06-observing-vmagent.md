@@ -1,10 +1,4 @@
----
-kind: unit
-
-title: Observing vmagent
-
-name: observing-vmagent
----
+# Observing vmagent
 
 vmagent produces two different kinds of metrics, and confusing them costs time during an incident.
 

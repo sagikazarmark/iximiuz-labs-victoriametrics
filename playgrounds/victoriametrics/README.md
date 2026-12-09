@@ -1,5 +1,5 @@
 ::remark-box
-💡 To explore VictoriaMetrics cluster mode, check out the [multi-node playground](https://labs.iximiuz.com/playgrounds/victoriametrics-cluster-8eacb19d).
+💡 To explore VictoriaMetrics cluster mode, check out the [multi-node playground](https://labs.iximiuz.com/playgrounds/{% nameOf "playground" "victoriametrics-cluster" %}).
 ::
 
 ## 🔧 System Components
@@ -71,6 +71,6 @@ systemctl status victoriametrics
 
 ### 🧪 Playgrounds
 
-- [VictoriaMetrics Cluster](https://labs.iximiuz.com/playgrounds/victoriametrics-cluster-8eacb19d)
+- [VictoriaMetrics Cluster](https://labs.iximiuz.com/playgrounds/{% nameOf "playground" "victoriametrics-cluster" %})
 
 **Happy learning! 🚀**

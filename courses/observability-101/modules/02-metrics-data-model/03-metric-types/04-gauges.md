@@ -1,10 +1,4 @@
----
-kind: unit
-
-title: Gauges
-
-name: gauges
----
+# Gauges
 
 A **gauge** represents a current value: the temperature in the room, the liters of milk in the fridge,
 the number of customers waiting at the counter.
@@ -42,7 +36,7 @@ Two things follow from how the `29` and the `23.6` were found:
 
 ::image-box
 ---
-:src: __static__/gauge-sampling-gap.svg?v={{ now | unixEpoch }}
+:src: __static__/gauge-sampling-gap.svg
 :alt: 'A hypothetical temperature curve passes through the five recorded samples: 20, 24, 29, 22, and 23 degrees. It peaks at 31 degrees at 11:20 between observations, then falls before 11:30. The highest recorded sample remains 29 degrees.'
 ---
 

@@ -1,10 +1,4 @@
----
-kind: unit
-
-title: Scrape Interval
-
-name: scrape-interval
----
+# Scrape Interval
 
 Look at the timestamps in the temperature export again:
 

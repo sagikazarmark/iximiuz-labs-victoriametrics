@@ -1,3 +1,4 @@
+{ lib, ... }:
 {
   createdAt = "2026-06-16";
   description = "The exposition format a metrics endpoint serves to the machine that collects from it";
@@ -17,7 +18,7 @@
         ];
       }
     ];
-    name = "observable-cafe";
+    name = lib.nameOf "playground" "observable-cafe";
     tabs = [
       {
         id = "terminal";

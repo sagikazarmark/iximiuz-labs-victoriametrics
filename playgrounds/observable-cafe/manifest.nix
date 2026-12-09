@@ -7,15 +7,8 @@
   base = "flexbox";
   title = "Observable Cafe";
   description = "An interactive cafe for exploring metric samples, labels, counters, and gauges.";
-  channels = {
-    live = {
-      name = "observable-cafe";
-      public = true;
-    };
-    dev = {
-      name = "observable-cafe-e2f9b613.dev";
-    };
-  };
+  name = "observable-cafe";
+  public = true;
   cover = lib.hashedCover ./cover.svg;
   categories = [ "observability" ];
   playground = {

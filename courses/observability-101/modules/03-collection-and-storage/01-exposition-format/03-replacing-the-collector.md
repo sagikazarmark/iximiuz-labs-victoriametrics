@@ -1,10 +1,4 @@
----
-kind: unit
-
-title: Replacing the Collector
-
-name: replacing-the-collector
----
+# Replacing the Collector
 
 The fix is obvious: **replace the collector with a machine.**
 

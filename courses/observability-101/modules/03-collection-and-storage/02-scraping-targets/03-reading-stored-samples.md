@@ -1,10 +1,4 @@
----
-kind: unit
-
-title: Reading Stored Samples
-
-name: reading-stored-samples
----
+# Reading Stored Samples
 
 The notebook used to show you each observation. What does a sample look like inside VictoriaMetrics?
 
@@ -50,7 +44,7 @@ The answer has one JSON object per series:
 
 ::image-box
 ---
-:src: __static__/export-to-samples.svg?v={{ now | unixEpoch }}
+:src: __static__/export-to-samples.svg
 :alt: 'The export object for the latte series next to the same series as a time-series card: metric becomes the identity, and the first value and the first timestamp together become the first sample, 23:30:46 UTC with the value 2'
 ---
 

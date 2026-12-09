@@ -1,10 +1,4 @@
----
-kind: unit
-
-title: The Observable Coffee Shop
-
-name: observable-coffee-shop
----
+# The Observable Coffee Shop
 
 Observability has a vocabulary problem.
 Explanations often use one production term to define another.

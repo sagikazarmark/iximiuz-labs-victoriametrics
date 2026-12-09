@@ -1,10 +1,4 @@
----
-kind: unit
-
-title: Your First Scrape Job
-
-name: your-first-scrape-job
----
+# Your First Scrape Job
 
 ::remark-box
 VictoriaMetrics is already installed and running in the playground.

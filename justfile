@@ -1,4 +1,34 @@
+# Build, publish and release workflow.
+#
+# Recipes assume `labctl`, `docker` (with buildx), `yq`, `jq`, `git` and
+# `just` are on PATH. `devenv shell` (or `nix develop`) provides everything
+# except docker and git, which are expected on the host.
+#
+# `kind` is singular or plural everywhere (playground or playgrounds);
+# `env` is an environment: live, staging (what main deploys), or any other
+# id, built on demand:
+#
+#   - a private workspace (`mark`, `work`, ...): owner-only, like staging
+#   - a pull request preview (`pr-6`) when published with `just preview`:
+#     anyone with the link, out of listings
+#
+# Only CI publishes to live and staging: recipes that write to the
+# platform refuse them unless CI=true (GitHub Actions sets it). Those
+# recipes also need an environment, as an argument or $NIXIMIUZ_ENV:
+# export NIXIMIUZ_ENV=mark to work in your own workspace. Recipes that
+# only read default to $NIXIMIUZ_ENV, else staging.
+#
+# An on-demand environment holds only the entries listed in
+# $NIXIMIUZ_INCLUDE (JSON: [{"kind": "tutorial", "name": "foo"}, ...],
+# default: the entry being built); references to anything else resolve
+# to live.
+
 set shell := ["bash", "-euo", "pipefail", "-c"]
+
+# The environment recipes read from, and the one they write to (none
+# unless chosen).
+default_env := env("NIXIMIUZ_ENV", "staging")
+target_env := env("NIXIMIUZ_ENV", "")
 
 export BUILDX_BAKE_ENTITLEMENTS_FS := "0"
 
@@ -6,53 +36,111 @@ export BUILDX_BAKE_ENTITLEMENTS_FS := "0"
 default:
     @just --justfile "{{ justfile() }}" --list
 
-# List entries of a content kind.
-list kind="playgrounds":
-    #!/usr/bin/env bash
-    set -euo pipefail
+# List every flake output (content derivations + bake files + devshell).
+list:
+    @nix flake show --allow-import-from-derivation
 
-    case "{{ kind }}" in
-      playground|playgrounds) dir="playgrounds" ;;
-      vendor|vendors) dir="vendors" ;;
-      *) echo "Unsupported kind: {{ kind }}" >&2; exit 1 ;;
-    esac
-
-    for d in "{{ justfile_directory() }}/$dir"/*; do
-      [[ -f "$d/manifest.nix" ]] && basename "$d"
-    done
-
-# Build content for a kind/name/channel, print the resulting store path.
-build kind name channel="dev":
+# Build content for a kind/name/env, print the resulting store path.
+build kind name env=default_env:
     #!/usr/bin/env bash
     set -euo pipefail
 
     singular="{{ kind }}"
     singular="${singular%s}"
-    nix build --no-write-lock-file --print-out-paths --no-link ".#${singular}-{{ name }}-{{ channel }}"
+    env="{{ env }}"
+
+    case "$env" in
+      # The flake's named environments are packages.
+      live|staging)
+        nix build --no-write-lock-file --print-out-paths --no-link ".#${singular}-{{ name }}-${env}"
+        ;;
+      # Anything else is built on demand: a preview when `just preview`
+      # asks for one, a private workspace otherwise.
+      *)
+        kind_of_env=workspace
+        if [[ "${NIXIMIUZ_PREVIEW:-}" == true ]]; then
+          kind_of_env=preview
+        fi
+        include="${NIXIMIUZ_INCLUDE:-$(jq -nc --arg kind "$singular" --arg name "{{ name }}" '[{kind: $kind, name: $name}]')}"
+        drv=$(ENV_KIND="$kind_of_env" ENV_ID="$env" ENV_INCLUDE="$include" ENV_ATTR="${singular}-{{ name }}" \
+          nix eval --impure --raw --no-write-lock-file .#legacyPackages --apply '
+            legacyPackages:
+            let
+              build = legacyPackages.${builtins.currentSystem}.${builtins.getEnv "ENV_KIND"};
+              packages = build {
+                id = builtins.getEnv "ENV_ID";
+                include = builtins.fromJSON (builtins.getEnv "ENV_INCLUDE");
+              };
+            in
+            packages.${builtins.getEnv "ENV_ATTR"}.drvPath
+          ')
+        nix build --print-out-paths --no-link "$drv^out"
+        ;;
+    esac
 
 # Build the bake-file derivation for an image module and print its store path.
-bake-file name channel="dev":
-    @nix build --no-write-lock-file --print-out-paths --no-link ".#bake-{{ name }}-{{ channel }}"
+bake-file name:
+    @nix build --no-write-lock-file --print-out-paths --no-link ".#bake-{{ name }}"
 
 # Print the content directory path.
-content-dir kind name channel="dev":
+content-dir kind name env=default_env:
     #!/usr/bin/env bash
     set -euo pipefail
 
-    out=$(just --justfile "{{ justfile() }}" build {{ kind }} {{ name }} {{ channel }})
+    out=$(just --justfile "{{ justfile() }}" build {{ kind }} {{ name }} {{ env }})
     printf '%s/content\n' "$out"
 
-# Docker buildx bake invocation.
-bake name channel="dev" *target:
+# Run docker buildx bake on a bake file. On GitHub Actions, each target
+# reads and writes the Actions cache, under a scope of its own (the
+# image's repository, without the tag) so images don't evict each other's
+# cache. A failed cache write doesn't fail the build. The workflow exposes
+# the cache's URL and token (crazy-max/ghaction-github-runtime): steps
+# that run buildx themselves don't get them otherwise.
+[private]
+docker-bake file *args:
     #!/usr/bin/env bash
     set -euo pipefail
 
-    bake=$(just --justfile "{{ justfile() }}" bake-file {{ name }} {{ channel }})
+    flags=()
+    if [[ "${GITHUB_ACTIONS:-}" == true ]]; then
+      while IFS= read -r flag; do
+        flags+=("$flag")
+      done < <(jq -r '
+        .target | to_entries[]
+        | .key as $target
+        | ((.value.tags // [])[0] // $target
+            | sub(":[^:/]*$"; "")
+            | gsub("[^A-Za-z0-9._-]"; "-")) as $scope
+        | "--set=\($target).cache-from=type=gha,scope=\($scope)",
+          "--set=\($target).cache-to=type=gha,mode=max,ignore-error=true,scope=\($scope)"
+      ' "{{ file }}")
+    fi
+
+    docker buildx bake ${flags[@]+"${flags[@]}"} -f "{{ file }}" {{ args }}
+
+# Build the images of an image module via docker buildx bake.
+bake name *target:
+    #!/usr/bin/env bash
+    set -euo pipefail
+
+    bake=$(just --justfile "{{ justfile() }}" bake-file {{ name }})
     if [[ ! -f "$bake" ]]; then
-      echo "No bake file for '{{ name }}' on channel '{{ channel }}'" >&2
+      echo "No bake file for '{{ name }}'" >&2
       exit 1
     fi
-    docker buildx bake -f "$bake" {{ target }}
+    just --justfile "{{ justfile() }}" docker-bake "$bake" {{ target }}
+
+# Build and push the images of an image module via docker buildx bake.
+bake-push name *target:
+    #!/usr/bin/env bash
+    set -euo pipefail
+
+    bake=$(just --justfile "{{ justfile() }}" bake-file {{ name }})
+    if [[ ! -f "$bake" ]]; then
+      echo "No bake file for '{{ name }}'" >&2
+      exit 1
+    fi
+    just --justfile "{{ justfile() }}" docker-bake "$bake" --push {{ target }}
 
 # Print the platform name of a built content output.
 [private]
@@ -66,8 +154,6 @@ output-name out:
       content_name=$(<"$out/.content-name")
     elif [[ -f "$out/content/manifest.yaml" ]]; then
       content_name=$(yq -r .name "$out/content/manifest.yaml")
-    elif [[ -f "$out/dist/manifest.yaml" ]]; then
-      content_name=$(yq -r .name "$out/dist/manifest.yaml")
     else
       echo "Could not determine content name from $out" >&2
       exit 1
@@ -87,175 +173,163 @@ push-output kind out:
     set -euo pipefail
 
     out="{{ out }}"
-
-    if [[ -d "$out/content" ]]; then
-      dir="$out/content"
-    elif [[ -d "$out/dist" ]]; then
-      dir="$out/dist"
-    else
-      echo "No content/ or dist/ in $out" >&2
+    dir="$out/content"
+    if [[ ! -d "$dir" ]]; then
+      echo "No content/ in $out" >&2
       exit 1
     fi
 
     content_name=$(just --justfile "{{ justfile() }}" output-name "$out")
 
+    singular="{{ kind }}"
+    singular="${singular%s}"
+
     echo "Deploying $content_name from $dir"
-    case "{{ kind }}" in
-      playground|playgrounds)
+    case "$singular" in
+      playground)
         labctl playground update "$content_name" --dir "$dir" --force
         ;;
       *)
-        singular="{{ kind }}"
-        singular="${singular%s}"
         labctl content push --dir "$dir" --force "$singular" "$content_name"
         ;;
     esac
 
-# Deploy content via labctl.
-deploy kind name channel="dev":
+    # Content other than playgrounds keeps no access control in its files:
+    # the build hands over what the environment gives, if anything, to
+    # set through the API the way the web UI does. Without it, the
+    # platform's access control stays as it is.
+    if [[ -f "$out/.access-control.json" ]]; then
+      echo "Setting access control of $content_name"
+      jq -c '{accessControl: .}' "$out/.access-control.json" \
+        | labctl api "/${singular}s/$content_name" --method PATCH --input - --silent
+    fi
+
+# Push content to the platform via labctl, without its images.
+deploy kind name env=target_env:
     #!/usr/bin/env bash
     set -euo pipefail
 
-    out=$(just --justfile "{{ justfile() }}" build {{ kind }} {{ name }} {{ channel }})
+    just --justfile "{{ justfile() }}" can-write "{{ env }}"
+
+    out=$(just --justfile "{{ justfile() }}" build {{ kind }} {{ name }} {{ env }})
     just --justfile "{{ justfile() }}" push-output {{ kind }} "$out"
 
-# Build and push an image module via docker buildx bake.
-bake-push name channel="dev" *target:
+# Full cycle: build content → push produced images → create if missing → deploy.
+publish kind name env=target_env *target:
     #!/usr/bin/env bash
     set -euo pipefail
 
-    bake=$(just --justfile "{{ justfile() }}" bake-file {{ name }} {{ channel }})
-    if [[ ! -f "$bake" ]]; then
-      echo "No bake file for '{{ name }}' on channel '{{ channel }}'" >&2
-      exit 1
-    fi
-    docker buildx bake --push -f "$bake" {{ target }}
-
-# Full cycle: build content → push produced images → deploy.
-publish kind name channel="dev" *target:
-    #!/usr/bin/env bash
-    set -euo pipefail
+    just --justfile "{{ justfile() }}" can-write "{{ env }}"
 
     echo "==> Build content..."
-    out=$(just --justfile "{{ justfile() }}" build {{ kind }} {{ name }} {{ channel }})
+    out=$(just --justfile "{{ justfile() }}" build {{ kind }} {{ name }} {{ env }})
 
     if [[ -f "$out/docker-bake.json" ]]; then
       echo "==> Bake + push images..."
-      docker buildx bake --push -f "$out/docker-bake.json" {{ target }}
+      just --justfile "{{ justfile() }}" docker-bake "$out/docker-bake.json" --push {{ target }}
     else
       echo "==> No bake file produced, skipping image push"
     fi
 
     echo "==> Deploy..."
     content_name=$(just --justfile "{{ justfile() }}" output-name "$out")
-    content_dir="$out/content"
-    [[ -d "$content_dir" ]] || content_dir="$out/dist"
-    just --justfile "{{ justfile() }}" ensure {{ kind }} "$content_name" "$content_dir"
+    just --justfile "{{ justfile() }}" ensure {{ kind }} "$content_name" "$out/content"
     just --justfile "{{ justfile() }}" push-output {{ kind }} "$out"
 
     echo "==> Done"
 
-# Print the page URL of an entry on a channel (empty if it doesn't exist on the platform yet).
-url kind name channel="dev":
-    #!/usr/bin/env bash
-    set -euo pipefail
-
-    out=$(just --justfile "{{ justfile() }}" build {{ kind }} {{ name }} {{ channel }})
-    content_name=$(just --justfile "{{ justfile() }}" output-name "$out")
-    just --justfile "{{ justfile() }}" page-url {{ kind }} "$content_name"
-
 # Build content and its images without pushing anything.
-check kind name channel="dev":
+check kind name env=default_env:
     #!/usr/bin/env bash
     set -euo pipefail
 
     echo "==> Build content..."
-    out=$(just --justfile "{{ justfile() }}" build {{ kind }} {{ name }} {{ channel }})
+    out=$(just --justfile "{{ justfile() }}" build {{ kind }} {{ name }} {{ env }})
 
     if [[ -f "$out/docker-bake.json" ]]; then
       echo "==> Bake images..."
-      docker buildx bake -f "$out/docker-bake.json"
+      just --justfile "{{ justfile() }}" docker-bake "$out/docker-bake.json"
     else
       echo "==> No bake file produced, skipping image build"
     fi
 
-# Print the content changed between two git revisions as a JSON array of {kind, name}.
+# Print the page URL of an entry in an environment (empty if it doesn't exist on the platform yet).
+url kind name env=default_env:
+    #!/usr/bin/env bash
+    set -euo pipefail
+
+    out=$(just --justfile "{{ justfile() }}" build {{ kind }} {{ name }} {{ env }})
+    content_name=$(just --justfile "{{ justfile() }}" output-name "$out")
+    just --justfile "{{ justfile() }}" page-url {{ kind }} "$content_name"
+
+# Compares what each entry builds at the two revisions (the flake's
+# `fingerprints`), not which files changed: an entry counts when anything
+# it is built from changed what it would publish, the framework and flake
+# inputs included. The base is the merge base of the two revisions; an
+# empty base, or one whose fingerprints don't build, means everything.
+# Only committed changes count.
+[doc("Print the content changed between two git revisions as a JSON array of {kind, name}.")]
 changed base="" head="HEAD":
     #!/usr/bin/env bash
     set -euo pipefail
 
     cd "{{ justfile_directory() }}"
 
-    base="{{ base }}"
-    head="{{ head }}"
+    top=$(git rev-parse --show-toplevel)
+    dir=$(git rev-parse --show-prefix)
+    dir="${dir%/}"
+    system=$(nix eval --impure --raw --expr builtins.currentSystem)
 
-    kinds=(playgrounds tutorials vendors challenges trainings courses)
-
-    # Changes to these files affect every entry.
-    # Disabled for now: changing them doesn't redeploy everything.
-    # shared='^(flake\.(nix|lock)|vars\.nix|justfile|nix/)'
-
-    # Entries (<kind dir>/<name>) that exist at the head revision.
-    entries() {
-      for dir in "${kinds[@]}"; do
-        git ls-tree --name-only "$head" "$dir/" | while read -r path; do
-          if git cat-file -e "$head:$path/manifest.nix" 2>/dev/null; then
-            echo "$path"
-          fi
-        done
-      done
+    # The fingerprints of a revision: {"<kind>/<name>": "<sha256>", ...}.
+    fingerprints() {
+      local rev out
+      rev=$(git rev-parse --verify --quiet "$1^{commit}") || return 1
+      out=$(nix build --no-link --print-out-paths \
+        "git+file://$top?rev=$rev${dir:+&dir=$dir}#legacyPackages.$system.fingerprints") || return 1
+      cat "$out"
     }
 
-    all=$(entries)
+    new=$(fingerprints "{{ head }}")
+    old='{}'
 
-    # An empty base means everything (e.g. the first push or a force push).
-    if [[ -z "$base" ]]; then
-      changed="$all"
-    else
-      files=$(git diff --name-only "$base...$head")
-
-      changed=$(
-        while read -r file; do
-          [[ "$file" == */*/* ]] || continue
-          rest="${file#*/}"
-          entry="${file%%/*}/${rest%%/*}"
-          if grep -qxF "$entry" <<<"$all"; then
-            echo "$entry"
-          fi
-        done <<<"$files"
-      )
-
-      # if grep -qE "$shared" <<<"$files"; then
-      #   changed="$all"
-      # fi
+    base="{{ base }}"
+    if [[ -n "$base" ]]; then
+      if ! merge_base=$(git merge-base "$base" "{{ head }}") || ! old=$(fingerprints "$merge_base"); then
+        echo "No usable base at $base (no merge base with {{ head }}, or no fingerprints): treating all content as changed" >&2
+        old='{}'
+      fi
     fi
 
-    sort -u <<<"$changed" | jq -Rnc '
-      [inputs
-        | select(test("^[a-z]+s/[a-z0-9][a-z0-9-]*$"))
+    jq -nc --argjson old "$old" --argjson new "$new" '
+      [$new
+        | to_entries[]
+        | select($old[.key] != .value)
+        | .key
         | split("/")
-        | {kind: (.[0] | rtrimstr("s")), name: .[1]}]
+        | {kind: .[0], name: .[1]}]
+      | sort_by(.kind, .name)
     '
 
-# Print the preview name of a built dev output: the dev name with its .dev suffix replaced by .<id>.
+# Fail unless recipes may write to `env`: one is chosen, and it is not
+# live or staging outside CI.
 [private]
-preview-name out id:
+can-write env:
     #!/usr/bin/env bash
     set -euo pipefail
 
-    id="{{ id }}"
-    if [[ ! "$id" =~ ^[a-z0-9][a-z0-9-]*$ ]]; then
-      echo "Invalid preview id: $id" >&2
+    env="{{ env }}"
+    if [[ -z "$env" ]]; then
+      echo "No environment to publish to: pass one, or set NIXIMIUZ_ENV to your workspace (export NIXIMIUZ_ENV=mark)" >&2
       exit 1
     fi
-
-    dev_name=$(just --justfile "{{ justfile() }}" output-name "{{ out }}")
-    if [[ "$dev_name" != *.dev ]]; then
-      echo "Dev name '$dev_name' does not end in .dev" >&2
-      exit 1
-    fi
-
-    printf '%s.%s\n' "${dev_name%.dev}" "$id"
+    case "$env" in
+      live|staging)
+        if [[ "${CI:-}" != true ]]; then
+          echo "Only CI publishes to $env. Publish to your workspace instead, or run with CI=true if you really mean it." >&2
+          exit 1
+        fi
+        ;;
+    esac
 
 # Print the page URL of a piece of content on the platform (empty if it doesn't exist).
 [private]
@@ -273,8 +347,12 @@ page-url kind name:
         fi
         ;;
       *)
-        labctl content list --kind "$kind" \
-          | NAME="{{ name }}" yq -r ".${kind}s[] | select(.name == strenv(NAME)) | .pageUrl"
+        # Fetched by name: listings leave out content the platform
+        # considers incomplete (a course without a category, say), which
+        # still exists and can't be created again.
+        if content=$(labctl api "/${kind}s/{{ name }}" 2>/dev/null); then
+          jq -r '.pageUrl // empty' <<<"$content"
+        fi
         ;;
     esac
 
@@ -295,7 +373,12 @@ ensure kind name dir:
     case "$kind" in
       playground)
         manifest="{{ dir }}/manifest.yaml"
-        labctl playground create --quiet --base "$(yq -r .base "$manifest")" --file "$manifest" "{{ name }}"
+        base=$(yq -r '.base // ""' "$manifest")
+        if [[ -z "$base" ]]; then
+          echo "Playground {{ name }} has no base: set one in its manifest (e.g. base = \"flexbox\")" >&2
+          exit 1
+        fi
+        labctl playground create --quiet --base "$base" --file "$manifest" "{{ name }}"
         ;;
       *)
         # create pulls sample files unless the target directory exists: hand it an empty one.
@@ -305,72 +388,26 @@ ensure kind name dir:
         ;;
     esac
 
-# Publish the dev channel of an entry as a preview named <dev-name>.<id> (e.g. id=pr-12), optionally writing a JSON summary to `result`.
+# Publish an entry as the preview `id` (e.g. pr-12), optionally writing a JSON summary to `result`.
 preview kind name id result="":
     #!/usr/bin/env bash
     set -euo pipefail
 
-    kind="{{ kind }}"
-    kind="${kind%s}"
-    id="{{ id }}"
-
-    echo "==> Build content..."
-    out=$(just --justfile "{{ justfile() }}" build "$kind" {{ name }} dev)
-    preview_name=$(just --justfile "{{ justfile() }}" preview-name "$out" "$id")
-
-    # Store paths are read-only: stage a writable copy to rename.
-    stage=$(mktemp -d)
-    trap 'chmod -R u+w "$stage"; rm -rf "$stage"' EXIT
-    cp -RL "$out/." "$stage/"
-    chmod -R u+w "$stage"
-
-    export PREVIEW_NAME="$preview_name"
-    export PREVIEW_PREFIX="$(tr '[:lower:]' '[:upper:]' <<<"$id"): "
-
-    case "$kind" in
-      playground)
-        # Anyone with the link can open and start a preview, but it stays out of the catalog.
-        yq -i '
-          .name = strenv(PREVIEW_NAME)
-          | .title |= sub("^DEV: "; strenv(PREVIEW_PREFIX))
-          | .playground.accessControl = {"canList": ["owner"], "canRead": ["anyone"], "canStart": ["anyone"]}
-        ' "$stage/content/manifest.yaml"
-        ;;
-      *)
-        printf '%s' "$preview_name" > "$stage/.content-name"
-        # Double-quote every string: yq re-emits a multi-line quoted string (e.g. a
-        # course description) with its closing quote at column 0, which the platform's
-        # YAML parser rejects as invalid front matter.
-        yq -i --front-matter=process '
-          .title |= sub("^DEV: "; strenv(PREVIEW_PREFIX))
-          | (.. | select(tag == "!!str")) style="double"
-        ' "$stage/content/index.md"
-        ;;
+    case "{{ id }}" in
+      live|staging) echo "{{ id }} is not a preview" >&2; exit 1 ;;
     esac
 
-    if [[ -f "$out/docker-bake.json" ]]; then
-      echo "==> Bake + push images..."
-      docker buildx bake --push -f "$out/docker-bake.json"
-    else
-      echo "==> No bake file produced, skipping image push"
-    fi
+    export NIXIMIUZ_PREVIEW=true
 
-    echo "==> Deploy..."
-    just --justfile "{{ justfile() }}" ensure "$kind" "$preview_name" "$stage/content"
-    just --justfile "{{ justfile() }}" push-output "$kind" "$stage"
+    kind="{{ kind }}"
+    kind="${kind%s}"
 
-    # Playgrounds carry access control in their manifest (see above). Other content
-    # has none in its files: set it through the API, the way the web UI does.
-    # Anyone with the link can open the preview, but it stays out of listings.
-    if [[ "$kind" != playground ]]; then
-      echo "==> Open up access..."
-      case "$kind" in
-        vendor) access='{"canList": ["owner"], "canPreview": ["anyone"], "canRead": ["anyone"]}' ;;
-        *) access='{"canList": ["owner"], "canPreview": ["anyone"], "canRead": ["anyone"], "canStart": ["anyone"]}' ;;
-      esac
-      jq -nc --argjson access "$access" '{accessControl: $access}' \
-        | labctl api "/${kind}s/$preview_name" --method PATCH --input - --silent
-    fi
+    # The preview's name, title and access control (anyone with the link,
+    # out of listings) come from the build.
+    just --justfile "{{ justfile() }}" publish "$kind" {{ name }} {{ id }}
+
+    out=$(just --justfile "{{ justfile() }}" build "$kind" {{ name }} {{ id }})
+    preview_name=$(just --justfile "{{ justfile() }}" output-name "$out")
 
     url=$(just --justfile "{{ justfile() }}" page-url "$kind" "$preview_name")
     echo "==> Preview: ${url:-$preview_name}"
@@ -381,7 +418,7 @@ preview kind name id result="":
         '{kind: $kind, name: $name, preview: $preview, url: $url}' > "{{ result }}"
     fi
 
-# Remove the preview of an entry published with `preview`.
+# Remove an entry from an on-demand environment: a preview, or a workspace (e.g. mark).
 unpreview kind name id:
     #!/usr/bin/env bash
     set -euo pipefail
@@ -389,8 +426,12 @@ unpreview kind name id:
     kind="{{ kind }}"
     kind="${kind%s}"
 
-    out=$(just --justfile "{{ justfile() }}" build "$kind" {{ name }} dev)
-    preview_name=$(just --justfile "{{ justfile() }}" preview-name "$out" "{{ id }}")
+    case "{{ id }}" in
+      live|staging) echo "Refusing to remove $kind {{ name }} from {{ id }}" >&2; exit 1 ;;
+    esac
+
+    out=$(just --justfile "{{ justfile() }}" build "$kind" {{ name }} {{ id }})
+    preview_name=$(just --justfile "{{ justfile() }}" output-name "$out")
 
     if [[ -z "$(just --justfile "{{ justfile() }}" page-url "$kind" "$preview_name")" ]]; then
       echo "No preview $kind $preview_name to remove"
@@ -402,6 +443,38 @@ unpreview kind name id:
       playground) labctl playground remove --force "$preview_name" ;;
       *) labctl content remove --force "$kind" "$preview_name" ;;
     esac
+
+# Playground sessions open standalone; tutorial/challenge sessions open
+# inside their reader pane.
+[doc("Open a live session against the platform.")]
+start kind name env=default_env:
+    #!/usr/bin/env bash
+    set -euo pipefail
+
+    kind="{{ kind }}"
+    kind="${kind%s}"
+
+    out=$(just --justfile "{{ justfile() }}" build "$kind" {{ name }} {{ env }})
+    slug=$(just --justfile "{{ justfile() }}" output-name "$out")
+    labctl "$kind" start --open "$slug"
+
+# Useful during solver iteration, leaves the session running so you can
+# inspect state or re-run. Playgrounds don't have solvers; use `just test`.
+[doc("Run the solver against an already-running session.")]
+solve kind name env=default_env:
+    #!/usr/bin/env bash
+    set -euo pipefail
+
+    kind="{{ kind }}"
+    kind="${kind%s}"
+
+    solver="{{ justfile_directory() }}/${kind}s/{{ name }}/solution/run.sh"
+    test -x "$solver" || { echo "no solver: $solver" >&2; exit 1; }
+    out=$(just --justfile "{{ justfile() }}" build "$kind" {{ name }} {{ env }})
+    slug=$(just --justfile "{{ justfile() }}" output-name "$out")
+    playId=$(labctl playground list -q --filter "$kind=$slug" | head -1)
+    test -n "$playId" || { echo "no running session for $slug; 'just start $kind {{ name }} {{ env }}' first" >&2; exit 1; }
+    "$solver" "$playId"
 
 # Export one frame of an .excalidraw file to SVG (same output as the Excalidraw app).
 export-frame file frame out:
