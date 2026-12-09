@@ -24,7 +24,7 @@ they are notes for the person reading the endpoint, not instructions for the mac
 
 ::image-box
 ---
-:src: __static__/help-and-type.svg?v=@data.assetVersion@
+:src: __static__/help-and-type.svg
 :alt: 'The HELP line carries the metric name and a description, the TYPE line the metric name and counter, followed by the sample line they describe'
 ---
 

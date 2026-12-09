@@ -13,7 +13,7 @@ Pull those two jobs apart and the picture gets a third box:
 
 ::image-box
 ---
-:src: __static__/collection-roles.svg?v=@data.assetVersion@
+:src: __static__/collection-roles.svg
 :alt: 'vmagent asks the cafe and a web service for their current values, stamps them with its own clock, and hands the samples to storage, which adds each sample to its time series'
 ---
 

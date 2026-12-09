@@ -18,7 +18,7 @@ If the metric is `coffees_sold_total` with `drink="latte"`, the values accumulat
 
 ::image-box
 ---
-:src: __static__/coffees-sold-accumulate.svg?v=@data.assetVersion@
+:src: __static__/coffees-sold-accumulate.svg
 :alt: 'Three samples of the latte series of coffees_sold_total'
 ---
 
@@ -38,7 +38,7 @@ If the same metric is `indoor_temperature_celsius`, the values describe a state:
 
 ::image-box
 ---
-:src: __static__/temperature-state.svg?v=@data.assetVersion@
+:src: __static__/temperature-state.svg
 :alt: 'The same three samples drawn as temperature points over time'
 ---
 

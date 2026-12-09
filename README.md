@@ -52,8 +52,6 @@ Remove an entry from your workspace with `just unpreview <kind> <name> mark`.
 Pages (`index.md`, a playground's `README.md`, course pages) are templates rendered by niximiuz:
 
 - `@data.bake.<var>@`: a value from `vars.nix`, overridden by the entry's own `vars.nix`.
-- `@data.assetVersion@`: a hash of the entry's `static/` files, to bust image caches:
-  `__static__/diagram.svg?v=@data.assetVersion@`.
 - `{% readFileBlock "solution/solve.sh" "install" %}`, `{% include "partial" %}`, `{% nameOf "kind" "entry" %}`.
 
 See the [niximiuz README](https://github.com/sagikazarmark/niximiuz#templates) for the full syntax.

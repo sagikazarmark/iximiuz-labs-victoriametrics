@@ -4,7 +4,7 @@ If you had to analyze sales by drink in your notebook, you'd probably draw somet
 
 ::image-box
 ---
-:src: __static__/notebook-table.svg?v=@data.assetVersion@
+:src: __static__/notebook-table.svg
 :alt: 'Analyze sales by drink'
 ---
 ::
@@ -22,7 +22,7 @@ Each question traces a shape on the table:
 
 ::image-box
 ---
-:src: __static__/notebook-table-highlights.svg?v=@data.assetVersion@
+:src: __static__/notebook-table-highlights.svg
 :alt: 'How to read the table?'
 ---
 ::
@@ -35,7 +35,7 @@ Let's draw the same table a bit differently:
 
 ::image-box
 ---
-:src: __static__/time-series.svg?v=@data.assetVersion@
+:src: __static__/time-series.svg
 :alt: 'Time series data model'
 ---
 ::
@@ -66,7 +66,7 @@ If you wanted to draw the same table as earlier, you'd draw something like this:
 
 ::image-box
 ---
-:src: __static__/notebook-table-two-labels.svg?v=@data.assetVersion@
+:src: __static__/notebook-table-two-labels.svg
 :alt: 'Analyze sales by drink and roast'
 ---
 ::
@@ -78,7 +78,7 @@ With the right structure, however, that's no problem for a machine:
 
 ::image-box
 ---
-:src: __static__/time-series-two-labels.svg?v=@data.assetVersion@
+:src: __static__/time-series-two-labels.svg
 :alt: 'Time series with two labels'
 ---
 ::
@@ -111,7 +111,7 @@ Think about how you'd answer them in the notebook as you'd naturally keep it: ev
 
 ::image-box
 ---
-:src: __static__/notebook-flat-list.svg?v=@data.assetVersion@
+:src: __static__/notebook-flat-list.svg
 :alt: 'The notebook as a flat list: sixteen lines of samples, two observations of eight series each. The dark roast lines are highlighted and alternate with the light roast lines all the way down.'
 ---
 ::
@@ -123,7 +123,7 @@ A monitoring system keeps the same data differently: as time series, one per lab
 
 ::image-box
 ---
-:src: __static__/series-index-full.svg?v=@data.assetVersion@
+:src: __static__/series-index-full.svg
 :alt: 'Time series "index"'
 ---
 ::

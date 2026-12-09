@@ -70,7 +70,7 @@ That's the human way to write it down. A monitoring system records the very same
 
 ::image-box
 ---
-:src: __static__/sample.svg?v=@data.assetVersion@
+:src: __static__/sample.svg
 :alt: 'A sample'
 ---
 ::

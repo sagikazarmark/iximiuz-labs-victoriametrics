@@ -38,7 +38,7 @@ You can use those patterns to estimate future demand and order beans based on ev
 
 ::image-box
 ---
-:src: __static__/coffee-sales-over-time.svg?v=@data.assetVersion@
+:src: __static__/coffee-sales-over-time.svg
 :alt: 'Coffee sales plotted over a day, a week, and a month'
 ---
 

@@ -6,7 +6,7 @@ That path is the **metrics endpoint**, and by convention it is called `/metrics`
 
 ::image-box
 ---
-:src: __static__/metrics-endpoint-a.svg?v=@data.assetVersion@
+:src: __static__/metrics-endpoint-a.svg
 :alt: 'The cafe with a register, two thermometers, and a /metrics endpoint, its instrumentation below holding the current values, and a collector sending GET /metrics and receiving the values as text'
 ---
 

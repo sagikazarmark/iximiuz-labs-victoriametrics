@@ -84,7 +84,7 @@ and the steps would be the sales between scrapes.
 
 ::image-box
 ---
-:src: __static__/scrape-cycle.svg?v=@data.assetVersion@
+:src: __static__/scrape-cycle.svg
 :alt: 'Ten sales land between two scrapes; the samples read 1, 1, 1, 1, 1, then 11'
 ---
 

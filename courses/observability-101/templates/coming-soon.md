@@ -8,7 +8,7 @@ kind: warning
 
 ::image-box
 ---
-:src: __static__/lessons-not-found.svg?v=@data.assetVersion@
+:src: __static__/lessons-not-found.svg
 :alt: 'Proof that the alerting module works before it's written'
 ---
 

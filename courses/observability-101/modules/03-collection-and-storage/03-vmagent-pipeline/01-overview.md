@@ -13,7 +13,7 @@ By the end of it, the lab looks like this:
 
 ::image-box
 ---
-:src: __static__/pipeline-topology.svg?v=@data.assetVersion@
+:src: __static__/pipeline-topology.svg
 :alt: 'The Central and Riverside cafes are scraped by vmagent, which remote-writes everything to VictoriaMetrics'
 ---
 

@@ -189,7 +189,7 @@ One metric name on the endpoints, two series in storage. The label set tells the
 
 ::image-box
 ---
-:src: __static__/collector-labels.svg?v=@data.assetVersion@
+:src: __static__/collector-labels.svg
 :alt: 'The Central and Riverside cafes both serve cafe_inside_temperature_celsius; the collector adds job="cafe" and an instance label per cafe, so storage holds two series, each identified by __name__, job, and instance'
 ---
 

@@ -51,7 +51,7 @@ Read it from left to right:
 
 ::image-box
 ---
-:src: __static__/sample-line.svg?v=@data.assetVersion@
+:src: __static__/sample-line.svg
 :alt: 'The sample line split into its parts: metric name cafe_coffees_sold_total, label set {drink="latte"}, value 15'
 ---
 
@@ -83,7 +83,7 @@ The line gives you three. There is no timestamp.
 
 ::image-box
 ---
-:src: __static__/notebook-vs-exposition.svg?v=@data.assetVersion@
+:src: __static__/notebook-vs-exposition.svg
 :alt: 'The notebook sample 11:00 coffees_sold_total drink="latte" 15, part by part, above the line the cafe serves at /metrics: a metric name, label set, and value, but no timestamp, which the collector adds'
 ---
 
@@ -116,7 +116,7 @@ The prefix says **who owns the metric**.
 
 ::image-box
 ---
-:src: __static__/sample-line-prefix.svg?v=@data.assetVersion@
+:src: __static__/sample-line-prefix.svg
 :alt: 'The sample line with cafe_ marked as the prefix of the metric name'
 ---
 

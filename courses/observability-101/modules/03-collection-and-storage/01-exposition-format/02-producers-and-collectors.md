@@ -16,7 +16,7 @@ Two roles are hiding in those steps:
 
 ::image-box
 ---
-:src: __static__/collection-sides.svg?v=@data.assetVersion@
+:src: __static__/collection-sides.svg
 :alt: 'A collector asks the cafe and a web service for their current values, gets each metric name with its value, and adds an 11:00 sample to the time series of that metric'
 ---
 

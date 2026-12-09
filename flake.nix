@@ -27,8 +27,6 @@
       ...
     }:
     let
-      inherit (nixpkgs) lib;
-
       vars = import ./vars.nix;
     in
     niximiuz.mkFlake {
@@ -46,29 +44,8 @@
         _name: _path: _env:
         vars;
 
-      # Template data, as `@data.<key>@`:
-      #
-      # - `bake`: the repository's vars, overridden by the entry's vars.nix.
-      # - `assetVersion`: a hash of the entry's static/ files, to bust the
-      #   browser cache of images when they change:
-      #   `__static__/foo.svg?v=@data.assetVersion@`.
-      data =
-        _scope: name: path:
-        niximiuz.lib.loaders.content.mkEntryData { bakeConfigData = vars; } name path
-        // {
-          assetVersion = builtins.substring 0 12 (
-            builtins.hashString "sha256" (
-              builtins.unsafeDiscardStringContext (
-                toString (
-                  builtins.path {
-                    inherit path;
-                    name = "${name}-static";
-                    filter = p: type: type == "directory" || lib.hasInfix "/static/" p;
-                  }
-                )
-              )
-            )
-          );
-        };
+      # Template data: `@data.bake.<var>@` is the repository's vars, overridden
+      # by the entry's vars.nix.
+      data = _scope: niximiuz.lib.loaders.content.mkEntryData { bakeConfigData = vars; };
     };
 }

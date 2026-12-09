@@ -151,7 +151,7 @@ It's a special value with no text spelling of its own, which is why export print
 
 ::image-box
 ---
-:src: __static__/failed-target.svg?v=@data.assetVersion@
+:src: __static__/failed-target.svg
 :alt: 'The Riverside cafe stops between two scrapes: the next two scrapes fail with connection refused and up records 0, the temperature series gets a null staleness marker and then nothing; after the restart up returns to 1'
 ---
 

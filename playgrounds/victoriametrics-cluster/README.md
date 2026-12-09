@@ -13,7 +13,7 @@
 
 ::image-box
 ---
-:src: __static__/vmcluster.svg?v=@data.assetVersion@
+:src: __static__/vmcluster.svg
 :alt: VictoriaMetrics cluster components
 ---
 

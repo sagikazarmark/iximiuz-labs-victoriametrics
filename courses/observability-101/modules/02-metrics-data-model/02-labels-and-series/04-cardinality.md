@@ -16,7 +16,7 @@ Add a third label, `size`, with three values, and the eight become twenty-four:
 
 ::image-box
 ---
-:src: __static__/cardinality.svg?v=@data.assetVersion@
+:src: __static__/cardinality.svg
 :alt: 'Three columns of coffees_sold_total series. Four series labeled by drink fan out into eight series labeled by drink and roast, which fan out into twenty-four series labeled by drink, roast, and size'
 ---
 ::
@@ -30,7 +30,7 @@ Only americano gets all three sizes. Ten of the twenty-four slots stay empty:
 
 ::image-box
 ---
-:src: __static__/cardinality-actual.svg?v=@data.assetVersion@
+:src: __static__/cardinality-actual.svg
 :alt: 'The same fan-out as above, but ten of the twenty-four slots in the last column are empty and marked "not on the menu": small latte, medium and large espresso, small and large cappuccino, for both roasts. The column header reads 24 possible, 14 series'
 ---
 ::
@@ -65,7 +65,7 @@ Every order gets a new number, so every order creates a new series:
 
 ::image-box
 ---
-:src: __static__/unbounded-order-id.svg?v=@data.assetVersion@
+:src: __static__/unbounded-order-id.svg
 :alt: 'Three coffees_sold_total series, each labeled with a drink and a unique order_id and holding a single sample of value 1, followed by a grayed-out card hinting at many more series'
 ---
 ::

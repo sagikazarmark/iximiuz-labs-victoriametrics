@@ -48,7 +48,7 @@ The arrows in the table show where samples travel:
 
 ::image-box
 ---
-:src: __static__/three-hops.svg?v=@data.assetVersion@
+:src: __static__/three-hops.svg
 :alt: 'Arrows start at the side that opens the connection: vmagent pulls from the cafe and pushes to VictoriaMetrics, and the stocktake pushes to vmagent'
 ---
 

@@ -124,7 +124,7 @@ Two samples now: `1800` at the original timestamp and `3800` at a new one. The d
 
 ::image-box
 ---
-:src: __static__/push-freshness.svg?v=@data.assetVersion@
+:src: __static__/push-freshness.svg
 :alt: 'The first stocktake pushes a light-roast sample of 1800 grams. A delivery raises the shelf to 3800 grams, but twenty seconds of waiting creates no sample: storage still holds 1800 at its original timestamp. Rerunning the stocktake pushes 3800 with a new timestamp. Only the two push events create samples.'
 ---
 

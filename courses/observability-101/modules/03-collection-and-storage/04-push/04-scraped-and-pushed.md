@@ -51,7 +51,7 @@ Inside vmagent, both go through the same stages. In order:
 
 ::image-box
 ---
-:src: __static__/life-of-a-sample.svg?v=@data.assetVersion@
+:src: __static__/life-of-a-sample.svg
 :alt: 'Scraped and pushed samples enter vmagent and pass through parse, stamp, label, policy, and send on their way to VictoriaMetrics'
 ---
 

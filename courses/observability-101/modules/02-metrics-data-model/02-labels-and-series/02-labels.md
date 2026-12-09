@@ -46,7 +46,7 @@ In our case:
 
 ::image-box
 ---
-:src: __static__/label.svg?v=@data.assetVersion@
+:src: __static__/label.svg
 :alt: 'A label is a key-value pair attached to a metric'
 ---
 ::
@@ -88,7 +88,7 @@ A **labeled sample** has four parts:
 
 ::image-box
 ---
-:src: __static__/labeled-sample.svg?v=@data.assetVersion@
+:src: __static__/labeled-sample.svg
 :alt: 'A labeled sample contains a timestamp, the metric name, a label set, and a value.'
 ---
 ::
