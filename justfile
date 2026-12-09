@@ -338,7 +338,13 @@ preview kind name id result="":
         ;;
       *)
         printf '%s' "$preview_name" > "$stage/.content-name"
-        yq -i --front-matter=process '.title |= sub("^DEV: "; strenv(PREVIEW_PREFIX))' "$stage/content/index.md"
+        # Double-quote every string: yq re-emits a multi-line quoted string (e.g. a
+        # course description) with its closing quote at column 0, which the platform's
+        # YAML parser rejects as invalid front matter.
+        yq -i --front-matter=process '
+          .title |= sub("^DEV: "; strenv(PREVIEW_PREFIX))
+          | (.. | select(tag == "!!str")) style="double"
+        ' "$stage/content/index.md"
         ;;
     esac
 
