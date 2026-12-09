@@ -21,7 +21,7 @@
 # An on-demand environment holds only the entries listed in
 # $NIXIMIUZ_INCLUDE (JSON: [{"kind": "tutorial", "name": "foo"}, ...],
 # default: the entry being built); references to anything else resolve
-# to staging.
+# to live.
 
 set shell := ["bash", "-euo", "pipefail", "-c"]
 

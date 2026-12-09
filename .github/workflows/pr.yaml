@@ -157,7 +157,7 @@ jobs:
           IXIMIUZ_SESSION_ID: ${{ secrets.IXIMIUZ_SESSION_ID }}
           IXIMIUZ_ACCESS_TOKEN: ${{ secrets.IXIMIUZ_ACCESS_TOKEN }}
           # Everything this PR previews: references between these entries
-          # resolve to their previews, references to anything else to staging.
+          # resolve to their previews, references to anything else to live.
           NIXIMIUZ_INCLUDE: ${{ needs.detect.outputs.matrix }}
         run: |
           RESULT="$RUNNER_TEMP/$RESULT_FILE"

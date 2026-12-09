@@ -39,6 +39,11 @@
 
       extraBakeModules = base.lib.bakeModules;
 
+      # Previews and workspaces link to the live copy of every entry they don't
+      # include: live is public, so whoever reviews a preview can open what it
+      # links to. Staging is owner-only.
+      fallbackEnvironment = "live";
+
       # TODO: this should be injected by the framework (https://github.com/sagikazarmark/niximiuz/issues/6)
       extraManifestArgs =
         _name: _path: _env:

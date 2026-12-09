@@ -24,7 +24,8 @@ Every entry is built for one environment at a time:
 | workspace, e.g. `mark` | `victoriametrics-mark` | you, from your machine |
 
 Links between entries (`lib.nameOf` in manifests, `{% nameOf "playground" "victoriametrics" %}` in pages) resolve to the
-same environment.
+same environment. Previews and workspaces only hold the entries they include (in CI: the ones the pull request
+changes); links to anything else go to live.
 
 ## Work on content
 
