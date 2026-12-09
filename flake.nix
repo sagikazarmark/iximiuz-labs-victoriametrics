@@ -5,7 +5,7 @@
     bake.url = "github:sagikazarmark/nix-docker-bake/v0.10.0";
     bake.inputs.nixpkgs.follows = "nixpkgs";
 
-    niximiuz.url = "github:sagikazarmark/niximiuz";
+    niximiuz.url = "github:sagikazarmark/niximiuz/feat/course-loader";
     niximiuz.inputs.nixpkgs.follows = "nixpkgs";
 
     base.url = "github:sagikazarmark/iximiuz-labs-base";

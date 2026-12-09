@@ -189,8 +189,7 @@ changed base="" head="HEAD":
     base="{{ base }}"
     head="{{ head }}"
 
-    # Courses are built by their own pipeline (courses/justfile), so they are left out.
-    kinds=(playgrounds tutorials vendors challenges trainings)
+    kinds=(playgrounds tutorials vendors challenges trainings courses)
 
     # Changes to these files affect every entry.
     # Disabled for now: changing them doesn't redeploy everything.

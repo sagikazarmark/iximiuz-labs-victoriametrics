@@ -128,15 +128,16 @@
         "treefmt-nix": "treefmt-nix_2"
       },
       "locked": {
-        "lastModified": 1779893173,
-        "narHash": "sha256-vo9UVBn/LfXJmcCtAl7VoDw00JSHQaIEEXFBvp5O7Os=",
+        "lastModified": 1796822986,
+        "narHash": "sha256-TlNaPaqFGt0wKPJdejDdHU2B+T+lXy+CLRhlWup1Kpc=",
         "owner": "sagikazarmark",
         "repo": "niximiuz",
-        "rev": "84d14c734e917a754fbd1e26de84d5d53bcb7b28",
+        "rev": "f7af583cb2c3da17048cbd5d14990ae2b35365a4",
         "type": "github"
       },
       "original": {
         "owner": "sagikazarmark",
+        "ref": "feat/course-loader",
         "repo": "niximiuz",
         "type": "github"
       }
