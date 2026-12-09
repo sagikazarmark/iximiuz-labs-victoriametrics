@@ -113,6 +113,8 @@ jobs:
       url: ${{ steps.preview.outputs.url }}
 
     strategy:
+      # One at a time: the platform limits how many playgrounds an author can run in parallel.
+      max-parallel: 1
       fail-fast: false
       matrix:
         include: ${{ fromJSON(needs.detect.outputs.matrix) }}
