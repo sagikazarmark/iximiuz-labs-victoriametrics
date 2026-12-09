@@ -16,6 +16,7 @@ on:
           - vendor
           - challenge
           - training
+          - course
       name:
         description: Content name (directory name, e.g. victoriametrics)
         required: true
