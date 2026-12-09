@@ -1,3 +1,0 @@
-{
-  vmOperatorVersion = "v0.68.3";
-}

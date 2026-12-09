@@ -1,10 +1,4 @@
----
-kind: unit
-
-title: Overview
-
-name: overview
----
+# Overview
 
 Since the scraping lesson, one process has done two jobs.
 VictoriaMetrics scrapes the cafes, and VictoriaMetrics keeps what it scraped.
@@ -19,7 +13,7 @@ By the end of it, the lab looks like this:
 
 ::image-box
 ---
-:src: __static__/pipeline-topology.svg?v={{ now | unixEpoch }}
+:src: __static__/pipeline-topology.svg?v=@data.assetVersion@
 :alt: 'The Central and Riverside cafes are scraped by vmagent, which remote-writes everything to VictoriaMetrics'
 ---
 

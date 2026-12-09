@@ -1,10 +1,4 @@
----
-kind: unit
-
-title: From Shop to Service
-
-name: from-shop-to-service
----
+# From Shop to Service
 
 Two cafes, one job. A production service looks the same, with bigger numbers.
 

@@ -1,31 +1,15 @@
-let
-  defaults = import ./vars.nix;
-in
 {
   lib,
-  vmOperatorVersion ? defaults.vmOperatorVersion,
+  vmOperatorVersion,
   ...
 }:
-let
-  markdown = builtins.replaceStrings [ "@vmOperatorVersion@" ] [ vmOperatorVersion ] (
-    builtins.readFile ./README.md
-  );
-in
 {
   base = "flexbox";
   title = "VictoriaMetrics on Kubernetes";
   description = "VictoriaMetrics Operator on a multi-node Kubernetes cluster.";
-  channels = {
-    live = {
-      name = "victoriametrics-kubernetes";
-      public = true;
-    };
-    dev = {
-      name = "victoriametrics-kubernetes-9eebc258.dev";
-    };
-  };
+  name = "victoriametrics-kubernetes";
+  public = true;
   cover = lib.hashedCover ./cover.png;
-  inherit markdown;
   categories = [
     "cloud"
     "kubernetes"

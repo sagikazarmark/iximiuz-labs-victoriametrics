@@ -1,10 +1,4 @@
----
-kind: unit
-
-title: From Questions to Measurements
-
-name: from-questions-to-measurements
----
+# From Questions to Measurements
 
 There are dozens of things you could observe in a coffee shop, and many of them can be turned into numbers.
 But which numbers actually help you understand what's going on?
@@ -44,7 +38,7 @@ You can use those patterns to estimate future demand and order beans based on ev
 
 ::image-box
 ---
-:src: __static__/coffee-sales-over-time.svg?v={{ now | unixEpoch }}
+:src: __static__/coffee-sales-over-time.svg?v=@data.assetVersion@
 :alt: 'Coffee sales plotted over a day, a week, and a month'
 ---
 

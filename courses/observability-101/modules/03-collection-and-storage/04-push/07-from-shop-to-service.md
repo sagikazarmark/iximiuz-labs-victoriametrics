@@ -1,10 +1,4 @@
----
-kind: unit
-
-title: From Shop to Service
-
-name: from-shop-to-service
----
+# From Shop to Service
 
 The stocktake has plenty of relatives in a software system.
 

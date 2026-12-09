@@ -1,10 +1,4 @@
----
-kind: unit
-
-title: Summary
-
-name: summary
----
+# Summary
 
 In this lesson, you collected from a producer that isn't there to be scraped, and found out what that costs.
 

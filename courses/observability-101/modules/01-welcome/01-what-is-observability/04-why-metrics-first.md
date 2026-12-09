@@ -1,10 +1,4 @@
----
-kind: unit
-
-title: Why Metrics First
-
-name: why-metrics-first
----
+# Why Metrics First
 
 This course spends almost all its time on one of the four common signal types introduced here.
 Why start with metrics instead of logs, traces, or profiles?

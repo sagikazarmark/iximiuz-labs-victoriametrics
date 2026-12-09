@@ -1,10 +1,4 @@
----
-kind: unit
-
-title: Remote Write
-
-name: remote-write
----
+# Remote Write
 
 vmagent keeps nothing it scrapes. It sends every sample on to VictoriaMetrics, which is why the export at the end of the last unit kept working.
 That's a new hop in the pipeline: vmagent opens a connection to VictoriaMetrics and hands the samples over.

@@ -1,10 +1,4 @@
----
-kind: unit
-
-title: Overview
-
-name: overview
----
+# Overview
 
 Imagine you own a coffee shop.
 To serve customers well, grow the business, and fix problems quickly,

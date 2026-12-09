@@ -1,10 +1,4 @@
----
-kind: unit
-
-title: Did the Scrape Work?
-
-name: did-the-scrape-work
----
+# Did the Scrape Work?
 
 A scrape can fail. The target can be down, slow, or answering with an error.
 The cafe can't reliably report a failed scrape: the collector's request may never reach it, or the collector may never receive its response.

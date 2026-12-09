@@ -1,10 +1,4 @@
----
-kind: unit
-
-title: Summary
-
-name: summary
----
+# Summary
 
 In this lesson, you gave a collector its list, watched it do the job you did by hand in the last one, and broke it on purpose.
 

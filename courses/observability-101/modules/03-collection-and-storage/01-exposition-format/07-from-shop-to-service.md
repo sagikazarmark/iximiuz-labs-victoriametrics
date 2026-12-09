@@ -1,10 +1,4 @@
----
-kind: unit
-
-title: From Shop to Service
-
-name: from-shop-to-service
----
+# From Shop to Service
 
 The cafe is already software: an HTTP service with a `/metrics` endpoint.
 So this time the mapping is short.

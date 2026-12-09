@@ -1,10 +1,4 @@
----
-kind: unit
-
-title: References
-
-name: references
----
+# References
 
 💡 To learn more about the concepts covered in this lesson, check out the resources below.
 

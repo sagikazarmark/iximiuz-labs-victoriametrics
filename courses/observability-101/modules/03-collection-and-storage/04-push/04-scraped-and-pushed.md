@@ -1,10 +1,4 @@
----
-kind: unit
-
-title: Scraped and Pushed
-
-name: scraped-and-pushed
----
+# Scraped and Pushed
 
 A scraped sample and a pushed sample enter vmagent through different doors.
 
@@ -57,7 +51,7 @@ Inside vmagent, both go through the same stages. In order:
 
 ::image-box
 ---
-:src: __static__/life-of-a-sample.svg?v={{ now | unixEpoch }}
+:src: __static__/life-of-a-sample.svg?v=@data.assetVersion@
 :alt: 'Scraped and pushed samples enter vmagent and pass through parse, stamp, label, policy, and send on their way to VictoriaMetrics'
 ---
 

@@ -1,10 +1,4 @@
----
-kind: unit
-
-title: Choosing a Type
-
-name: choosing-a-type
----
+# Choosing a Type
 
 The right type comes from the question you will ask later, not from the measurement in front of you now.
 

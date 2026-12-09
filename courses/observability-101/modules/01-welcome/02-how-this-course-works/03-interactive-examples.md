@@ -1,10 +1,4 @@
----
-kind: unit
-
-title: Interactive Examples
-
-name: interactive-examples
----
+# Interactive Examples
 
 Reading about a measurement can build intuition.
 Working with one in a running system shows whether that intuition holds.
@@ -46,9 +40,9 @@ Use that freedom to test your mental model before you need it during a real inci
 The playgrounds attached to course lessons keep each example focused on one concept.
 If a lesson's environment feels too limited, or you want more freedom to experiment, try one of these broader playgrounds:
 
-- [VictoriaMetrics](https://labs.iximiuz.com/playgrounds/victoriametrics)
-- [VictoriaMetrics Cluster](https://labs.iximiuz.com/playgrounds/victoriametrics-cluster)
-- [VictoriaMetrics on Kubernetes](https://labs.iximiuz.com/playgrounds/victoriametrics-kubernetes)
+- [VictoriaMetrics](https://labs.iximiuz.com/playgrounds/{% nameOf "playground" "victoriametrics" %})
+- [VictoriaMetrics Cluster](https://labs.iximiuz.com/playgrounds/{% nameOf "playground" "victoriametrics-cluster" %})
+- [VictoriaMetrics on Kubernetes](https://labs.iximiuz.com/playgrounds/{% nameOf "playground" "victoriametrics-kubernetes" %})
 
 In the next module, you'll start with the simplest form of metric data:
 a name, a numerical value, and the time that value was recorded.

@@ -1,3 +1,4 @@
+{ lib, ... }:
 {
   createdAt = "2026-06-16";
   description = "Labels, time series, and the cost of adding dimensions";
@@ -17,7 +18,7 @@
         ];
       }
     ];
-    name = "observable-cafe";
+    name = lib.nameOf "playground" "observable-cafe";
     tabs = [
       {
         id = "http-port-cafe";

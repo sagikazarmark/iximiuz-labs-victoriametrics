@@ -1,3 +1,4 @@
+{ lib, ... }:
 {
   createdAt = "2026-06-16";
   description = "Collecting from producers that cannot be scraped, and what a pushed sample does and does not prove";
@@ -35,7 +36,7 @@
         ];
       }
     ];
-    name = "observability-101";
+    name = lib.nameOf "playground" "observability-101";
     tabs = [
       {
         id = "terminal";

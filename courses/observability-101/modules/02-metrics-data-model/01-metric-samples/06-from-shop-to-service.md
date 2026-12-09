@@ -1,10 +1,4 @@
----
-kind: unit
-
-title: From Shop to Service
-
-name: from-shop-to-service
----
+# From Shop to Service
 
 The coffee shop is a model. Let's take the same steps with a web service.
 

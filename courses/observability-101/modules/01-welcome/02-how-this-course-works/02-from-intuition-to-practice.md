@@ -1,10 +1,4 @@
----
-kind: unit
-
-title: From Intuition to Practice
-
-name: from-intuition-to-practice
----
+# From Intuition to Practice
 
 Understanding a measurement is not the same as using it.
 You still need to collect it, query it, and recognize how it changes when the system's behavior changes.

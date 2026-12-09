@@ -1,10 +1,4 @@
----
-kind: unit
-
-title: Direct Push
-
-name: direct-push
----
+# Direct Push
 
 vmagent has an **ingestion endpoint** for exactly this: a URL that accepts the Prometheus exposition format in the body of a POST.
 

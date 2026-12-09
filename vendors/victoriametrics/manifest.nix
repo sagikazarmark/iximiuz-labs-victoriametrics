@@ -2,15 +2,8 @@
 {
   title = "VictoriaMetrics";
   description = "Open Source & Enterprise Observability Solutions for Simple, Reliable, Efficient Monitoring";
-  channels = {
-    live = {
-      name = "victoriametrics";
-      public = true;
-    };
-    dev = {
-      name = "victoriametrics-bb1fdaa1.dev";
-    };
-  };
+  name = "victoriametrics";
+  public = true;
   categories = [
     "linux"
     "observability"
@@ -24,14 +17,14 @@
   updatedAt = "2026-05-08";
   cover = lib.hashedCover ./cover.svg;
   tutorials = {
-    victoriametrics-getting-started-kubernetes = { };
+    ${lib.nameOf "tutorial" "getting-started-kubernetes"} = { };
   };
   playgrounds = {
-    victoriametrics = { };
-    victoriametrics-cluster = { };
-    victoriametrics-kubernetes = { };
+    ${lib.nameOf "playground" "victoriametrics"} = { };
+    ${lib.nameOf "playground" "victoriametrics-cluster"} = { };
+    ${lib.nameOf "playground" "victoriametrics-kubernetes"} = { };
   };
   courses = {
-    observability-101 = { };
+    ${lib.nameOf "course" "observability-101"} = { };
   };
 }

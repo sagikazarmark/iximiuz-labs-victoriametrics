@@ -1,10 +1,4 @@
----
-kind: unit
-
-title: Summary
-
-name: summary
----
+# Summary
 
 In this lesson, you learned how **metric types** describe how measurements were produced and which operations preserve their meaning.
 

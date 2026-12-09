@@ -7,15 +7,8 @@
   base = "flexbox";
   title = "VictoriaMetrics";
   description = "A fast, cost-effective, and scalable time-series database and monitoring solution.";
-  channels = {
-    live = {
-      name = "victoriametrics";
-      public = true;
-    };
-    dev = {
-      name = "victoriametrics-e2f9b613.dev";
-    };
-  };
+  name = "victoriametrics";
+  public = true;
   cover = lib.hashedCover ./cover.png;
   categories = [
     "cloud"

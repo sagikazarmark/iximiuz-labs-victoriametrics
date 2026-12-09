@@ -11,7 +11,7 @@ A multi-node Kubernetes cluster with the [VictoriaMetrics Operator](https://docs
 The VictoriaMetrics Operator is installed in the `vm` namespace using the upstream release manifests.
 No VictoriaMetrics components are deployed: that's your job.
 
-**Operator version: @vmOperatorVersion@**
+**Operator version: @data.bake.vmOperatorVersion@**
 
 ## 🎯 Getting Started
 
@@ -112,7 +112,7 @@ curl -s 'http://localhost:8428/api/v1/query?query=up' | jq
 
 ### 🧪 Playgrounds
 
-- [VictoriaMetrics](https://labs.iximiuz.com/playgrounds/victoriametrics-e2f9b613)
-- [VictoriaMetrics Cluster](https://labs.iximiuz.com/playgrounds/victoriametrics-cluster-8eacb19d)
+- [VictoriaMetrics](https://labs.iximiuz.com/playgrounds/{% nameOf "playground" "victoriametrics" %})
+- [VictoriaMetrics Cluster](https://labs.iximiuz.com/playgrounds/{% nameOf "playground" "victoriametrics-cluster" %})
 
 **Happy learning! 🚀**

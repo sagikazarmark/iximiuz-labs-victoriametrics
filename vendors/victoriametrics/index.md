@@ -23,7 +23,7 @@ A hands-on introduction to observability through metrics. Students learn the tel
 ::grid
 ---
 items:
-- content: courses.observability-101
+- content: courses.{% nameOf "course" "observability-101" %}
 ---
 ::
 
@@ -36,9 +36,9 @@ Playgrounds are open-ended environments. Use them when you want a running system
 ::grid
 ---
 items:
-  - playground: playgrounds.victoriametrics
-  - playground: playgrounds.victoriametrics-cluster
-  - playground: playgrounds.victoriametrics-kubernetes
+  - playground: playgrounds.{% nameOf "playground" "victoriametrics" %}
+  - playground: playgrounds.{% nameOf "playground" "victoriametrics-cluster" %}
+  - playground: playgrounds.{% nameOf "playground" "victoriametrics-kubernetes" %}
 ---
 ::
 
@@ -49,16 +49,16 @@ Tutorials are guided paths with concrete tasks and verification checks. Start he
 ::grid
 ---
 items:
-  - content: tutorials.victoriametrics-getting-started-kubernetes
+  - content: tutorials.{% nameOf "tutorial" "getting-started-kubernetes" %}
 ---
 ::
 
 ## Suggested Learning Path
 
-1. Go through hands-on introduction to Observability via [Observability 101 course](/courses/observability-101) to learn the basics.
-1. Open the [single-node playground](/playgrounds/victoriametrics) to get familiar with VictoriaMetrics and `vmui`.
-1. Use the [Kubernetes playground](/playgrounds/victoriametrics-kubernetes) to inspect the Operator and its custom resources.
+1. Go through hands-on introduction to Observability via [Observability 101 course](/courses/{% nameOf "course" "observability-101" %}) to learn the basics.
+1. Open the [single-node playground](/playgrounds/{% nameOf "playground" "victoriametrics" %}) to get familiar with VictoriaMetrics and `vmui`.
+1. Use the [Kubernetes playground](/playgrounds/{% nameOf "playground" "victoriametrics-kubernetes" %}) to inspect the Operator and its custom resources.
 1. Complete the tutorial above to deploy VictoriaMetrics on Kubernetes and verify that metrics are being collected.
-1. Open the [cluster playground](/playgrounds/victoriametrics-cluster) to see how VictoriaMetrics scales ingestion, querying, and storage.
+1. Open the [cluster playground](/playgrounds/{% nameOf "playground" "victoriametrics-cluster" %}) to see how VictoriaMetrics scales ingestion, querying, and storage.
 
 **Happy learning!**

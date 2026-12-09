@@ -1,10 +1,4 @@
----
-kind: unit
-
-title: Why a Separate Collector
-
-name: why-a-separate-collector
----
+# Why a Separate Collector
 
 The first lesson had two roles: a producer that shows its current values, and a collector that reads them on a schedule and stamps the time.
 The collector also kept the samples, which is what VictoriaMetrics has been doing ever since.
@@ -19,7 +13,7 @@ Pull those two jobs apart and the picture gets a third box:
 
 ::image-box
 ---
-:src: __static__/collection-roles.svg?v={{ now | unixEpoch }}
+:src: __static__/collection-roles.svg?v=@data.assetVersion@
 :alt: 'vmagent asks the cafe and a web service for their current values, stamps them with its own clock, and hands the samples to storage, which adds each sample to its time series'
 ---
 

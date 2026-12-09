@@ -1,10 +1,4 @@
----
-kind: unit
-
-title: Targets, Jobs, and Instances
-
-name: targets-jobs-and-instances
----
+# Targets, Jobs, and Instances
 
 Everything you've collected so far comes from one cafe.
 Business is good, so let's say you open a second location.
@@ -195,7 +189,7 @@ One metric name on the endpoints, two series in storage. The label set tells the
 
 ::image-box
 ---
-:src: __static__/collector-labels.svg?v={{ now | unixEpoch }}
+:src: __static__/collector-labels.svg?v=@data.assetVersion@
 :alt: 'The Central and Riverside cafes both serve cafe_inside_temperature_celsius; the collector adds job="cafe" and an instance label per cafe, so storage holds two series, each identified by __name__, job, and instance'
 ---
 

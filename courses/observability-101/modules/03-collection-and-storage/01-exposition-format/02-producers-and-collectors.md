@@ -1,10 +1,4 @@
----
-kind: unit
-
-title: Producers and Collectors
-
-name: producers-and-collectors
----
+# Producers and Collectors
 
 Look at what actually happens when a line goes into the notebook.
 
@@ -22,7 +16,7 @@ Two roles are hiding in those steps:
 
 ::image-box
 ---
-:src: __static__/collection-sides.svg?v={{ now | unixEpoch }}
+:src: __static__/collection-sides.svg?v=@data.assetVersion@
 :alt: 'A collector asks the cafe and a web service for their current values, gets each metric name with its value, and adds an 11:00 sample to the time series of that metric'
 ---
 

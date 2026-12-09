@@ -1,10 +1,4 @@
----
-kind: unit
-
-title: Overview
-
-name: overview
----
+# Overview
 
 Your notebook holds a few days of samples, and it already answers real questions:
 

@@ -1,10 +1,4 @@
----
-kind: unit
-
-title: 'Practice: Diagnosing the Pipeline'
-
-name: practice
----
+# Practice: Diagnosing the Pipeline
 
 A missing sample doesn't tell you which part of the pipeline failed.
 For each situation below, choose an interface to inspect, name the evidence you'd look for, and explain what it would establish.
