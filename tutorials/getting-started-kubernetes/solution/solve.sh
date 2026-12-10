@@ -5,6 +5,13 @@ if [[ -z ${VM_OPERATOR_VERSION:-} ]]; then
     VM_OPERATOR_VERSION=$(curl -s https://api.github.com/repos/VictoriaMetrics/operator/releases/latest | jq -r .tag_name)
 fi
 
+# The cluster can still be starting when a test runs this right after the session starts.
+if ! timeout 300 bash -c "until kubectl get nodes > /dev/null 2>&1; do sleep 2; done"; then
+    echo "The cluster did not answer within 5 minutes:" >&2
+    kubectl get nodes >&2
+    exit 1
+fi
+
 # @block:installOperator
 kubectl apply -f "https://github.com/VictoriaMetrics/operator/releases/download/${VM_OPERATOR_VERSION?}/install-no-webhook.yaml"
 # @endblock
