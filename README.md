@@ -48,6 +48,19 @@ nix flake check                                  # every entry
 
 Remove an entry from your workspace with `just unpreview <kind> <name> mark`.
 
+## Test
+
+`just test <kind> <name> [env] [--tier free]` starts published content and checks it:
+
+- playgrounds run `tests/run.sh` (with the session ID) or `tests.sh` (on the first terminal tab's machine)
+- tutorials run `solution/run.sh`, then wait for their tasks
+- courses do the same for every lesson with a playground, after enrolling you
+
+Without tests or a solver, it checks that the session starts.
+
+CI tests every preview after publishing it, and every release after each step, on the premium and free tiers: a
+failure on staging holds the release back from live. The _Test_ workflow tests staging or live by hand.
+
 ## Templates
 
 Pages (`index.md`, a playground's `README.md`, course pages) are templates rendered by niximiuz:
