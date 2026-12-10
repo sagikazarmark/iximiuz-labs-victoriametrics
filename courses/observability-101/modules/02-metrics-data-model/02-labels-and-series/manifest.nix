@@ -1,6 +1,5 @@
 { lib, ... }:
 {
-  createdAt = "2026-06-16";
   description = "Labels, time series, and the cost of adding dimensions";
   kind = "lesson";
   name = "02-labels-and-series";

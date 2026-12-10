@@ -1,6 +1,5 @@
 { lib, ... }:
 {
-  createdAt = "2026-06-16";
   description = "Splitting collection from storage: moving the scrape job, remote write, and surviving a storage outage";
   kind = "lesson";
   name = "03-vmagent-pipeline";

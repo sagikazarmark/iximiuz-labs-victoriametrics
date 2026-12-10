@@ -7,18 +7,18 @@ built with [niximiuz](https://github.com/sagikazarmark/niximiuz).
 
 1. Install [Nix](https://nixos.org/download/) and [devenv](https://devenv.sh/getting-started/).
 1. Install [Docker](https://docs.docker.com/get-docker/) (with buildx).
-1. Enter the shell: `devenv shell`. It provides `labctl`, `just`, `jq` and `yq`.
+1. Enter the shell: `devenv shell`. It provides `niximiuz`, `labctl`, `just`, `jq` and `yq`.
 1. Authenticate with iximiuz Labs: `labctl auth login`.
 
-Run `just` to list the recipes.
+Run `niximiuz --help` for the commands that push and test content, and `just` for the recipes that build it.
 
 ## Environments
 
 Every entry is built for one environment at a time:
 
-| Environment | Name | Who publishes it |
+| Environment | Name | Who pushes it |
 | --- | --- | --- |
-| `live` | `victoriametrics` | CI, after approval in the _Release content_ workflow |
+| `live` | `victoriametrics` | CI, after approval in the _Deploy_ workflow |
 | `staging` | `victoriametrics-staging` | CI, on every merge to `main` |
 | preview `pr-<n>` | `victoriametrics-pr-6` | CI, for every pull request that changes the entry |
 | workspace, e.g. `mark` | `victoriametrics-mark` | you, from your machine |
@@ -29,24 +29,49 @@ changes); links to anything else go to live.
 
 ## Work on content
 
-Publish to your own workspace (private to you):
+Push to your own workspace (private to you):
 
 ```bash
-export NIXIMIUZ_ENV=mark
+export NIXIMIUZ_ENV=mark                           # or --env mark on each command
 
-just publish playground victoriametrics
-just url playground victoriametrics
+niximiuz push playground victoriametrics --create  # --create: the first time
+niximiuz show playground victoriametrics           # its name and page URL
+niximiuz remove playground victoriametrics         # from the workspace
 ```
 
-Build without publishing:
+Build without pushing:
 
 ```bash
 just build tutorial getting-started-kubernetes   # content, for staging by default
-just check playground victoriametrics            # content and images
+niximiuz check playground victoriametrics        # content and images
+niximiuz changed main HEAD                       # what a branch changes
 nix flake check                                  # every entry
 ```
 
-Remove an entry from your workspace with `just unpreview <kind> <name> mark`.
+## Test
+
+`niximiuz test <kind> <name> [--env <env>] [--tier free]` starts content as an environment has it and checks it:
+
+- playgrounds run `tests/run.sh` (with the session ID) or `tests.sh` (on the first terminal tab's machine)
+- tutorials run `solution/run.sh`, then wait for their tasks
+- courses do the same for every lesson with a playground, after enrolling you; `observability-101/02-metrics-data-model`
+  names one module's lessons, `.../01-metric-samples` one lesson
+
+Without tests or a solver, it checks that the session starts. `niximiuz tests` lists every test.
+
+## CI
+
+The workflows call [niximiuz's shared workflows](https://github.com/sagikazarmark/niximiuz#github-workflows), pinned to
+the niximiuz commit `flake.lock` holds: update both together.
+
+- _Pull request_ pushes a preview of every changed entry, tests them, and comments the links. Closing the pull request
+  removes them.
+- _Release_ starts a _Deploy_ run for every entry a push to `main` changes.
+- _Deploy_ pushes to staging and tests it, waits for approval on the `live` environment, then pushes to live and tests
+  it again.
+- _Test_ tests staging, live or a preview (`pr-<n>`) by hand.
+
+Tests run on the premium and free tiers, one session at a time.
 
 ## Templates
 

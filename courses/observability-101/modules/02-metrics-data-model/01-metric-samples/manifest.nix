@@ -1,6 +1,5 @@
 { lib, ... }:
 {
-  createdAt = "2026-06-16";
   description = "Numeric measurements repeated over time";
   kind = "lesson";
   name = "01-metric-samples";

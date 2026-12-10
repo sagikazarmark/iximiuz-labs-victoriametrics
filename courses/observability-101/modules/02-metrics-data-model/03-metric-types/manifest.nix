@@ -1,6 +1,5 @@
 { lib, ... }:
 {
-  createdAt = "2026-06-16";
   description = "Counters and gauges, why the type decides which math is valid, and the first measurement that fits neither";
   kind = "lesson";
   name = "03-metric-types";

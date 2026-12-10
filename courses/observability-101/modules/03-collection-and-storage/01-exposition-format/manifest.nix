@@ -1,6 +1,5 @@
 { lib, ... }:
 {
-  createdAt = "2026-06-16";
   description = "The exposition format a metrics endpoint serves to the machine that collects from it";
   kind = "lesson";
   name = "01-exposition-format";

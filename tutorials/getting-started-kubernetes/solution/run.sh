@@ -11,4 +11,10 @@ DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 playId="$1"
 
-cat "$DIR/solve.sh" | labctl ssh --machine dev-machine "$playId"
+# The operator version the tutorial documents (vars.nix), not the latest release.
+version=$(nix eval --raw --file "$DIR/../../../vars.nix" vmOperatorVersion)
+
+{
+    echo "export VM_OPERATOR_VERSION=$version"
+    cat "$DIR/solve.sh"
+} | labctl ssh --machine dev-machine "$playId"
