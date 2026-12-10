@@ -1,6 +1,5 @@
 { lib, ... }:
 {
-  createdAt = "2026-06-16";
   description = "Collecting from producers that cannot be scraped, and what a pushed sample does and does not prove";
   kind = "lesson";
   name = "04-push";

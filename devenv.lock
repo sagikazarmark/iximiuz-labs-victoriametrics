@@ -47,11 +47,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1796854118,
-        "narHash": "sha256-oIqvRPSntkTA3t/5xpVA/ozyRq3a7+giw7zdIWw/rMY=",
+        "lastModified": 1796865291,
+        "narHash": "sha256-R1zF7Kt1ayoC/VlnZm29Kl3LtOCIQxWQwWMVSbRi7Mo=",
         "owner": "sagikazarmark",
         "repo": "niximiuz",
-        "rev": "7a27df4cd289c087cc4c2cbf1f654a33ebe25b67",
+        "rev": "e8f0dc785c9be8ca19c15d30ca1e082ee24ab041",
         "type": "github"
       },
       "original": {

@@ -1,6 +1,5 @@
 { lib, ... }:
 {
-  createdAt = "2026-06-16";
   description = "Pull-based collection with VictoriaMetrics as the scraper: a first scrape job, targets, jobs, instances, what up proves, and what the samples cost";
   kind = "lesson";
   name = "02-scraping-targets";
