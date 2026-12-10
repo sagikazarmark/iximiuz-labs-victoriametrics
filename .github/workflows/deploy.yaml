@@ -1,6 +1,7 @@
 name: Deploy
 
-run-name: Deploy / ${{ inputs.kind }} / ${{ inputs.name }}
+# The title Release passes (Course: Observability 101), or kind and name.
+run-name: Deploy / ${{ inputs.title || format('{0} / {1}', inputs.kind, inputs.name) }}
 
 # Deploys one entry to staging, then to live once approved: the shared
 # deploy.yaml workflow does the work. Release starts it for each
@@ -28,6 +29,11 @@ on:
         required: false
         type: string
         default: ""
+      title:
+        description: "Run title (Release passes the entry's: Course: Observability 101); default: kind and name"
+        required: false
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -42,7 +48,7 @@ concurrency:
 jobs:
   deploy:
     name: Deploy
-    uses: sagikazarmark/niximiuz/.github/workflows/deploy.yaml@4d3a59013009c64baf2675d305a1020862528822 # main, as flake.lock pins it
+    uses: sagikazarmark/niximiuz/.github/workflows/deploy.yaml@5b28538e470a1ff777227a06c6b019fdf2b27d48 # main, as flake.lock pins it
     with:
       kind: ${{ inputs.kind }}
       name: ${{ inputs.name }}

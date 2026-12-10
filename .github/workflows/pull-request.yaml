@@ -20,7 +20,7 @@ concurrency:
 jobs:
   pull-request:
     name: Pull request
-    uses: sagikazarmark/niximiuz/.github/workflows/pull-request.yaml@4d3a59013009c64baf2675d305a1020862528822 # main, as flake.lock pins it
+    uses: sagikazarmark/niximiuz/.github/workflows/pull-request.yaml@5b28538e470a1ff777227a06c6b019fdf2b27d48 # main, as flake.lock pins it
     secrets:
       IXIMIUZ_SESSION_ID: ${{ secrets.IXIMIUZ_SESSION_ID }}
       IXIMIUZ_ACCESS_TOKEN: ${{ secrets.IXIMIUZ_ACCESS_TOKEN }}
