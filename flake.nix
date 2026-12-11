@@ -27,7 +27,9 @@
       ...
     }:
     let
-      vars = import ./vars.nix;
+      # The base repository's vars are the defaults: its image modules (pulled in
+      # through extraBakeModules) need them, e.g. crio requires `kubeVersion`.
+      vars = import "${base}/vars.nix" // import ./vars.nix;
     in
     niximiuz.mkFlake {
       inherit nixpkgs vars;
