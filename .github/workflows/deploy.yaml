@@ -48,7 +48,7 @@ concurrency:
 jobs:
   deploy:
     name: Deploy
-    uses: sagikazarmark/niximiuz/.github/workflows/deploy.yaml@5b28538e470a1ff777227a06c6b019fdf2b27d48 # main, as flake.lock pins it
+    uses: sagikazarmark/niximiuz/.github/workflows/deploy.yaml@d876b86200feb52997f12318a27cd3d2f79c1873 # main, as flake.lock pins it
     with:
       kind: ${{ inputs.kind }}
       name: ${{ inputs.name }}
