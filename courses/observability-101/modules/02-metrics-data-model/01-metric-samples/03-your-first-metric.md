@@ -43,6 +43,10 @@ Don't worry about naming yet: you'll learn how to design clear metric names late
 Here is the plan: every now and then, you look at the cash register and write down how many coffees have been sold since the shop opened.
 
 Let's do that now: start the playground (if you haven't already).
+
+::start-button
+::
+
 Once it's running, you should see your virtual coffee shop: **the Observable Cafe**.
 
 The cafe has two panels: the **menu**, one card per coffee type, and your **notebook**, where your measurements go.

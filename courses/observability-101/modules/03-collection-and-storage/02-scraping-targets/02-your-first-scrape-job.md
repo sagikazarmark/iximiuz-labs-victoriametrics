@@ -7,6 +7,9 @@ VictoriaMetrics is already installed and running in the playground.
 This lesson starts a fresh playground with two lattes and one espresso already sold,
 whatever you clicked in the previous lesson. We'll collect those counts automatically.
 
+::start-button
+::
+
 A collector needs a list of endpoints to fetch, and VictoriaMetrics reads its list from a file:
 
 ```bash

@@ -1,6 +1,11 @@
 # Moving the Scrape Job
 
-vmagent is already running in this playground. It just has nothing to do yet:
+vmagent is already running in this playground.
+
+::start-button
+::
+
+Check its scrape configuration:
 
 ```bash
 cat /etc/vmagent/vmagent.yml

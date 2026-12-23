@@ -7,8 +7,12 @@ http://localhost:8429/api/v1/import/prometheus
 ```
 
 Post a line there, and vmagent treats it the same way it treats a line it scraped.
+That's how the stocktake script sends its measurements.
 
-The stocktake script does that. Here is the shelf it counts:
+::start-button
+::
+
+Here is the shelf it counts:
 
 ```bash
 cat /etc/cafe/shelf

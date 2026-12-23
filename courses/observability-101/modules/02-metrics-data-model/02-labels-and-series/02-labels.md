@@ -97,6 +97,9 @@ A **labeled sample** has four parts:
 
 Start the playground for this lesson (if you haven't already).
 
+::start-button
+::
+
 It's the same cafe as before, with one difference: the notebook now keeps track of which drink each sale was.
 
 Sell two lattes, one espresso, and one cappuccino.
