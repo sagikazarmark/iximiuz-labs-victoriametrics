@@ -13,7 +13,10 @@ That path is the **metrics endpoint**, and by convention it is called `/metrics`
 The cafe keeps its current values in its instrumentation and serves them at /metrics
 ::
 
-The cafe has one, and reading it takes a single HTTP request:
+::start-button
+::
+
+Read the cafe's metrics endpoint with a single HTTP request:
 
 ```bash
 curl http://localhost:8080/metrics

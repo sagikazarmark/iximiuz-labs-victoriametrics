@@ -25,7 +25,12 @@ The shop's measurements now have clear semantics:
 
 ### Watch Both Types Move
 
-Start the playground for this lesson (if you haven't already), then open the :tab{text='Cafe' id='http-port-cafe'} tab.
+Start the playground for this lesson (if you haven't already).
+
+::start-button
+::
+
+Open the :tab{text='Cafe' id='http-port-cafe'} tab.
 
 Three things changed since the last lesson:
 
