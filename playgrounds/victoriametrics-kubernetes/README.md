@@ -112,7 +112,7 @@ curl -s 'http://localhost:8428/api/v1/query?query=up' | jq
 
 ### 🧪 Playgrounds
 
-- [VictoriaMetrics](https://labs.iximiuz.com/playgrounds/{% nameOf "playground" "victoriametrics" %})
-- [VictoriaMetrics Cluster](https://labs.iximiuz.com/playgrounds/{% nameOf "playground" "victoriametrics-cluster" %})
+- [VictoriaMetrics](https://labs.iximiuz.com/playgrounds/victoriametrics)
+- [VictoriaMetrics Cluster](https://labs.iximiuz.com/playgrounds/victoriametrics-cluster)
 
 **Happy learning! 🚀**

@@ -17,14 +17,14 @@
   updatedAt = "2026-05-08";
   cover = lib.hashedCover ./cover.svg;
   tutorials = {
-    ${lib.nameOf "tutorial" "getting-started-kubernetes"} = { };
+    victoriametrics-getting-started-kubernetes = { };
   };
   playgrounds = {
-    ${lib.nameOf "playground" "victoriametrics"} = { };
-    ${lib.nameOf "playground" "victoriametrics-cluster"} = { };
-    ${lib.nameOf "playground" "victoriametrics-kubernetes"} = { };
+    victoriametrics = { };
+    victoriametrics-cluster = { };
+    victoriametrics-kubernetes = { };
   };
   courses = {
-    ${lib.nameOf "course" "observability-101"} = { };
+    observability-101 = { };
   };
 }

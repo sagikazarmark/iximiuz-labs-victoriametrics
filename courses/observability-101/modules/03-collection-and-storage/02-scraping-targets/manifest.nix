@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ ... }:
 {
   description = "Pull-based collection with VictoriaMetrics as the scraper: a first scrape job, targets, jobs, instances, what up proves, and what the samples cost";
   kind = "lesson";
@@ -23,7 +23,7 @@
         ];
       }
     ];
-    name = lib.nameOf "playground" "observability-101";
+    name = "observability-101";
     tabs = [
       {
         id = "terminal";

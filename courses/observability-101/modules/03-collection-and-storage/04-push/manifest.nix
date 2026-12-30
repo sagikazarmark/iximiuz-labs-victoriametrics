@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ ... }:
 {
   description = "Collecting from producers that cannot be scraped, and what a pushed sample does and does not prove";
   kind = "lesson";
@@ -35,7 +35,7 @@
         ];
       }
     ];
-    name = lib.nameOf "playground" "observability-101";
+    name = "observability-101";
     tabs = [
       {
         id = "terminal";
