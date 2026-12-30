@@ -11,15 +11,17 @@ in
   ...
 }:
 let
-  args = lib.toBuildArgs {
+  vars = {
     inherit dioxusCliVersion observableCafeVersion rustVersion;
   };
 in
 {
+  passthru.vars = vars;
   targets = {
     default = lib.tagTarget "playgrounds/observable-cafe" (
       lib.mkTarget {
-        inherit args platforms;
+        inherit platforms;
+        args = lib.toBuildArgs vars;
 
         name = "default";
         context = lib.mkContext ./image;

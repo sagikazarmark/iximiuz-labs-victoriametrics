@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ ... }:
 {
   description = "Counters and gauges, why the type decides which math is valid, and the first measurement that fits neither";
   kind = "lesson";
@@ -17,7 +17,7 @@
         ];
       }
     ];
-    name = lib.nameOf "playground" "observable-cafe";
+    name = "observable-cafe";
     tabs = [
       {
         id = "http-port-cafe";

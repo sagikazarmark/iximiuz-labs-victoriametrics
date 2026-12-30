@@ -1,5 +1,5 @@
 ::remark-box
-💡 For use cases that don't require clustering, check out the [single-node playground](https://labs.iximiuz.com/playgrounds/{% nameOf "playground" "victoriametrics" %}).
+💡 For use cases that don't require clustering, check out the [single-node playground](https://labs.iximiuz.com/playgrounds/victoriametrics).
 ::
 
 ## 🔧 System Components
@@ -85,6 +85,6 @@ curl -s http://gateway:8429/targets
 
 ### 🧪 Playgrounds
 
-- [VictoriaMetrics](https://labs.iximiuz.com/playgrounds/{% nameOf "playground" "victoriametrics" %})
+- [VictoriaMetrics](https://labs.iximiuz.com/playgrounds/victoriametrics)
 
 **Happy learning! 🚀**

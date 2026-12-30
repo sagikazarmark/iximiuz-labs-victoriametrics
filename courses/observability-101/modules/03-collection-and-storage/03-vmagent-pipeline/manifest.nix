@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ ... }:
 {
   description = "Splitting collection from storage: moving the scrape job, remote write, and surviving a storage outage";
   kind = "lesson";
@@ -29,7 +29,7 @@
         ];
       }
     ];
-    name = lib.nameOf "playground" "observability-101";
+    name = "observability-101";
     tabs = [
       {
         id = "terminal";

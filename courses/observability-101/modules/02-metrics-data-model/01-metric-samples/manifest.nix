@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ ... }:
 {
   description = "Numeric measurements repeated over time";
   kind = "lesson";
@@ -17,7 +17,7 @@
         ];
       }
     ];
-    name = lib.nameOf "playground" "observable-cafe";
+    name = "observable-cafe";
     tabs = [
       {
         id = "http-port-cafe";

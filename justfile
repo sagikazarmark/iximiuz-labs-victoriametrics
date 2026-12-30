@@ -12,11 +12,6 @@
 # id, built on demand: a private workspace (`mark`, `work`, ...), or a
 # pull request preview (`pr-6`) with NIXIMIUZ_PREVIEW=true. Recipes
 # default to $NIXIMIUZ_ENV, else staging.
-#
-# An on-demand environment holds only the entries listed in
-# $NIXIMIUZ_INCLUDE (JSON: [{"kind": "tutorial", "name": "foo"}, ...],
-# default: the entry being built); references to anything else resolve
-# to live.
 
 set shell := ["bash", "-euo", "pipefail", "-c"]
 
@@ -47,23 +42,18 @@ build kind name env=default_env:
       live|staging)
         nix build --no-write-lock-file --print-out-paths --no-link ".#${singular}-{{ name }}-${env}"
         ;;
-      # Anything else is built on demand: a preview when `just preview`
-      # asks for one, a private workspace otherwise.
+      # Anything else is built on demand: a private workspace or a preview.
       *)
         kind_of_env=workspace
         if [[ "${NIXIMIUZ_PREVIEW:-}" == true ]]; then
           kind_of_env=preview
         fi
-        include="${NIXIMIUZ_INCLUDE:-$(jq -nc --arg kind "$singular" --arg name "{{ name }}" '[{kind: $kind, name: $name}]')}"
-        drv=$(ENV_KIND="$kind_of_env" ENV_ID="$env" ENV_INCLUDE="$include" ENV_ATTR="${singular}-{{ name }}" \
+        drv=$(ENV_KIND="$kind_of_env" ENV_ID="$env" ENV_ATTR="${singular}-{{ name }}" \
           nix eval --impure --raw --no-write-lock-file .#legacyPackages --apply '
             legacyPackages:
             let
               build = legacyPackages.${builtins.currentSystem}.${builtins.getEnv "ENV_KIND"};
-              packages = build {
-                id = builtins.getEnv "ENV_ID";
-                include = builtins.fromJSON (builtins.getEnv "ENV_INCLUDE");
-              };
+              packages = build { id = builtins.getEnv "ENV_ID"; };
             in
             packages.${builtins.getEnv "ENV_ATTR"}.drvPath
           ')

@@ -23,9 +23,9 @@ Every entry is built for one environment at a time:
 | preview `pr-<n>` | `victoriametrics-pr-6` | CI, for every pull request that changes the entry |
 | workspace, e.g. `mark` | `victoriametrics-mark` | you, from your machine |
 
-Links between entries (`lib.nameOf` in manifests, `{% nameOf "playground" "victoriametrics" %}` in pages) resolve to the
-same environment. Previews and workspaces only hold the entries they include (in CI: the ones the pull request
-changes); links to anything else go to live.
+Use the published **live** name for links and playground references in every environment. For example, the tutorial
+in `tutorials/getting-started-kubernetes` is `victoriametrics-getting-started-kubernetes` on the platform.
+Only the entry being built gets the environment's name suffix, title prefix and access settings.
 
 ## Work on content
 
@@ -77,7 +77,8 @@ Tests run on the premium and free tiers, one session at a time.
 
 Pages (`index.md`, a playground's `README.md`, course pages) are templates rendered by niximiuz:
 
-- `@data.bake.<var>@`: a value from `vars.nix`, overridden by the entry's own `vars.nix`.
-- `{% readFileBlock "solution/solve.sh" "install" %}`, `{% include "partial" %}`, `{% nameOf "kind" "entry" %}`.
+- `@data.bake.<var>@`: a shared value from `vars.nix`, overridden by values the matching Bake module publishes
+  in `passthru.vars`. Modules import their own defaults explicitly (see `playgrounds/observable-cafe/bake.nix`).
+- `{% readFileBlock "solution/solve.sh" "install" %}`, `{% include "partial" %}`.
 
 See the [niximiuz README](https://github.com/sagikazarmark/niximiuz#templates) for the full syntax.

@@ -44,7 +44,7 @@ permissions:
 jobs:
   test:
     name: Test
-    uses: sagikazarmark/niximiuz/.github/workflows/test.yaml@d876b86200feb52997f12318a27cd3d2f79c1873 # main, as flake.lock pins it
+    uses: sagikazarmark/niximiuz/.github/workflows/test.yaml@1f3e6be979b9934bd8ee5b3ef3e42991f419706d # main, as flake.lock pins it
     with:
       env: ${{ inputs.env }}
       kind: ${{ inputs.kind }}
