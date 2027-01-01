@@ -11,15 +11,7 @@ The cafe and its `/metrics` endpoint are already running as a systemd service.
 
 ## Getting Started
 
-Open the **Cafe** tab and work through the three stages:
-
-| Stage | What it shows |
-| --- | --- |
-| `/samples` | Observations capture samples, not everything that happens between them |
-| `/labels` | Labels split one measurement into related time series |
-| `/types` | Counters accumulate while gauges can rise and fall |
-
-The cafe starts its accelerated clock when you open a stage. Sell a few drinks, wait for the next observation, and compare the notebook with the live metrics.
+Open the **Cafe** tab to start the accelerated clock. Sell a few drinks, wait for the next observation, and compare the notebook with the live metrics.
 
 ## Inspecting Metrics
 
@@ -36,6 +28,24 @@ cafe_coffees_sold_total{drink="..."}
 cafe_inside_temperature_celsius
 cafe_outside_temperature_celsius
 ```
+
+## Generating History
+
+In the terminal, simulate a ten-hour shift without changing the running cafe:
+
+```bash
+observable-cafe generate --preset types --seed 42 \
+  --start 2026-12-30T08:00:00Z --duration 10h --scrape-interval 10s \
+  > cafe.prom
+```
+
+Each line ends with a Unix timestamp in milliseconds. Look up the latte counter at 10:30 UTC:
+
+```bash
+grep '^cafe_coffees_sold_total{drink="latte"} .* 1798626600000$' cafe.prom
+```
+
+You should see `59` lattes. Change `--start` to move the same sales and temperatures to a different day, or change `--seed` to simulate a different shift.
 
 ## Checking the Service
 

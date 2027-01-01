@@ -38,8 +38,14 @@ wait_for "Observable Cafe service is running" 60 systemctl is-active observable-
 
 wait_for "Observable Cafe index is ready" 60 curl -sf http://127.0.0.1:8080/
 
-describe "Samples stage is available"
-run curl -sf http://127.0.0.1:8080/samples
+check_history() {
+    observable-cafe generate --preset types --seed 42 \
+        --start 2026-12-30T08:00:00Z --duration 10h --scrape-interval 10s |
+        grep -Fx 'cafe_coffees_sold_total{drink="latte"} 59 1798626600000'
+}
+
+describe "Observable Cafe generates timestamped sales history"
+run check_history
 
 describe "Metrics endpoint exposes cafe metrics"
 run bash -c "curl -sf http://127.0.0.1:8080/metrics | grep -q cafe_inside_temperature_celsius"
